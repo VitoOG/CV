@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000" role="img" aria-labelledby="title desc">
+<title id="title">Golden Greens Crop — Viktors Simonenko business card</title>
+<desc id="desc">Landscape business card with microscopic emerald leaf texture, gold veins, recessed original Golden Greens emblem and outlined gold typography.</desc>
+<defs>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102d16"/><stop offset=".45" stop-color="#1d571f"/><stop offset="1" stop-color="#071d10"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="0.9" y2="1"><stop stop-color="#fff3a0"/><stop offset=".22" stop-color="#ffd700"/><stop offset=".55" stop-color="#b88716"/><stop offset=".78" stop-color="#ffe56b"/><stop offset="1" stop-color="#8f6410"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#123719" stop-opacity=".83"/><stop offset="1" stop-color="#06190c" stop-opacity=".92"/></linearGradient>
+  <filter id="micro"><feTurbulence type="fractalNoise" baseFrequency=".018 .09" numOctaves="3" seed="18" result="noise"/><feColorMatrix in="noise" type="saturate" values="0"/><feComponentTransfer><feFuncA type="table" tableValues="0 .22"/></feComponentTransfer><feBlend in="SourceGraphic" mode="soft-light"/></filter>
+  <filter id="engrave" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="blur"/>
+    <feOffset in="blur" dx="5" dy="7" result="darkOffset"/>
+    <feComposite in="darkOffset" in2="SourceAlpha" operator="out" result="shadow"/>
+    <feFlood flood-color="#020b04" flood-opacity=".95"/><feComposite in2="shadow" operator="in" result="dark"/>
+    <feOffset in="blur" dx="-3" dy="-4" result="lightOffset"/>
+    <feComposite in="lightOffset" in2="SourceAlpha" operator="out" result="shine"/>
+    <feFlood flood-color="#d6b64c" flood-opacity=".55"/><feComposite in2="shine" operator="in" result="light"/>
+    <feMerge><feMergeNode in="dark"/><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <filter id="textDepth" x="-20%" y="-40%" width="140%" height="180%">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+    <feOffset in="b" dx="2" dy="3" result="o"/>
+    <feFlood flood-color="#020a03" flood-opacity=".95"/><feComposite in2="o" operator="in" result="s"/>
+    <feMerge><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <pattern id="veins" width="520" height="360" patternUnits="userSpaceOnUse">
+    <path d="M-30 320 Q130 230 260 170 T560 10 M80 360 Q170 250 260 170 Q330 115 410 80 M170 360 Q205 265 260 170 Q280 85 310 -20 M260 170 Q390 205 540 240 M260 170 Q365 105 510 100 M260 170 Q160 105 30 55" fill="none" stroke="#d6a91c" stroke-width="2.2" opacity=".52"/>
+    <path d="M-30 320 Q130 230 260 170 T560 10 M80 360 Q170 250 260 170 Q330 115 410 80" fill="none" stroke="#fff0a0" stroke-width=".7" opacity=".42"/>
+  </pattern>
+  <clipPath id="card"><rect x="12" y="12" width="1776" height="976" rx="34"/></clipPath>
+</defs>
+<g clip-path="url(#card)">
+  <rect width="1800" height="1000" fill="url(#leaf)"/>
+  <rect width="1800" height="1000" fill="#17451b" opacity=".5" filter="url(#micro)"/>
+  <rect width="1800" height="1000" fill="url(#veins)" opacity=".72"/>
+  <g fill="none" stroke="#e2b51e" opacity=".72">
+    <path d="M-80 830 C250 650 440 530 720 410 S1260 160 1880 20" stroke-width="8"/>
+    <path d="M-80 830 C250 650 440 530 720 410 S1260 160 1880 20" stroke="#fff0a0" stroke-width="2"/>
+    <path d="M120 1050 C390 760 590 620 850 500 S1430 340 1870 400" stroke-width="4"/>
+  </g>
+  <rect x="12" y="12" width="1776" height="976" rx="34" fill="none" stroke="#d4a91d" stroke-width="5"/>
+  <rect x="23" y="23" width="1754" height="954" rx="27" fill="none" stroke="#ffe98b" stroke-opacity=".5" stroke-width="1.5"/>
+  <!-- Original logo silhouette from VitoOG/CV/logo 2.svg, rendered as recessed gold seal -->
+  <g transform="translate(95 145) scale(1.48)" filter="url(#engrave)">
+    <path d="M297.664 274.411L299.776 241.889C300.034 237.909 300.586 233.954 301.427 230.055C304.209 217.155 310.101 205.129 318.59 195.023L318.983 194.555C324.078 188.49 328.283 181.73 331.474 174.48L337.664 160.411C337.664 160.411 349.635 187.002 348.164 225.411C346.693 263.82 302.664 330.411 302.664 330.411C302.664 330.411 288.164 284.911 268.664 255.411C257.299 234.524 216.499 217.789 186.717 207.987C165.482 200.997 145.944 189.112 131.664 171.911C131.664 171.911 125.393 182.994 119.625 198.86C108.666 229.002 108.744 266.29 132.811 287.49C144.649 297.918 157.993 302.13 166.114 303.814C171.106 304.848 176.209 304.628 181.276 304.065L196.101 302.418C202.052 301.757 207.751 299.647 212.698 296.274C221.847 290.037 227.684 279.996 228.579 268.959L228.664 267.911C252.143 284.776 272.433 305.686 288.584 329.663L312.664 365.411L318.906 361.56C345.27 345.292 365.223 320.437 375.404 291.179C396.267 231.223 372.446 164.838 318.223 131.825L311.457 127.705C281.007 109.166 244.558 101.796 210.297 111.648C192.229 116.843 174.547 123.205 166.164 129.911C159.892 134.929 155.537 139.209 152.515 142.721C146.958 149.177 149.884 157.406 156.831 162.336C159.687 164.363 162.941 165.759 166.378 166.433L213.473 175.661C227.769 178.462 241.302 184.283 253.167 192.735L256.032 194.776C266.328 202.11 274.891 211.612 281.118 222.613C284.8 229.118 287.623 236.072 289.517 243.302L297.664 274.411ZM126.164 316.911L171.511 329.051C183.421 332.24 195.942 332.375 207.918 329.446L220.088 326.469C243.434 320.759 267.819 330.598 280.664 350.911C290.716 366.217 281.022 386.736 262.815 388.692L247.286 390.361C243.891 390.725 240.46 390.577 237.109 389.92L221.88 386.936C187.403 380.181 156.858 360.394 136.598 331.692L126.164 316.911ZM306.164 400.411L274.425 409.695C247.136 417.678 218.151 417.824 190.782 410.116C140.612 395.986 101.22 357.07 86.4836 307.074L81.6192 290.572C66.0373 237.71 78.022 180.556 113.527 138.407C132.281 116.144 156.78 99.21 184.204 89.4516C210.005 80.271 238.014 77.6143 265.082 81.7708C322.131 90.5311 371.068 128.072 393.971 181.051L397.782 189.867C403.674 203.496 407.629 217.883 409.531 232.609C417.27 292.52 390.402 351.644 340.181 385.217L331.664 390.911L359.664 421.911L311.664 415.911L306.164 400.411ZM497.981 239.828C504.541 382.84 389.364 503.718 246.215 501.712C114.12 499.861 6.47267 393.42 1.20282 261.417C-4.66642 114.399 117.647 -7.40192 264.515 1.45442C391.404 9.10605 492.156 112.841 497.981 239.828Z" fill="url(#gold)" stroke="#ffe78a" stroke-width="2.2"/>
+  </g>
+  <!-- Typography sits on subtle dark enamel panels with gold keyline for legibility -->
+  <g filter="url(#textDepth)" font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <rect x="720" y="100" width="950" height="105" rx="22" fill="url(#panel)" stroke="url(#gold)" stroke-width="4"/>
+    <text x="1195" y="171" font-size="66" letter-spacing="3" fill="url(#gold)" stroke="#142b13" stroke-width="2.8" paint-order="stroke fill">GOLDEN GREENS CROP</text>
+    <rect x="650" y="245" width="1080" height="210" rx="24" fill="url(#panel)" stroke="url(#gold)" stroke-width="4"/>
+    <text x="1190" y="340" font-size="86" letter-spacing="1.5" fill="url(#gold)" stroke="#142b13" stroke-width="3.5" paint-order="stroke fill">Viktors Simonenko</text>
+    <text x="1190" y="415" font-size="48" letter-spacing=".5" fill="#ffe58a" stroke="#102711" stroke-width="2.5" paint-order="stroke fill">System Architect &amp; Integration Engineer</text>
+    <rect x="625" y="500" width="1105" height="190" rx="22" fill="url(#panel)" stroke="url(#gold)" stroke-width="4"/>
+    <text x="1177" y="575" font-size="49" fill="url(#gold)" stroke="#142b13" stroke-width="2.4" paint-order="stroke fill">Cyber-Physical &amp; Biological Systems</text>
+    <text x="1177" y="640" font-size="42" fill="#ffe58a" stroke="#142b13" stroke-width="2.2" paint-order="stroke fill">Embedded &amp; Edge Integration  |  Linux Infrastructure</text>
+    <rect x="690" y="735" width="980" height="90" rx="18" fill="url(#panel)" stroke="url(#gold)" stroke-width="3.5"/>
+    <text x="1180" y="795" font-size="42" fill="url(#gold)" stroke="#142b13" stroke-width="2.2" paint-order="stroke fill">OT/IT  |  Industrial IoT  |  Automation</text>
+    <rect x="690" y="855" width="980" height="78" rx="16" fill="url(#panel)" stroke="url(#gold)" stroke-width="3"/>
+    <text x="1180" y="908" font-size="36" fill="#ffe58a" stroke="#142b13" stroke-width="2" paint-order="stroke fill">Latvia  |  Remote / Hybrid / B2B</text>
+  </g>
+  <a href="https://vitoog.github.io/CV/" target="_blank">
+    <rect x="70" y="875" width="555" height="70" rx="15" fill="#07190d" fill-opacity=".92" stroke="url(#gold)" stroke-width="3"/>
+    <text x="347" y="921" font-family="Arial, sans-serif" font-size="31" text-anchor="middle" fill="#ffe58a" stroke="#102711" stroke-width="1.6" paint-order="stroke fill">https://vitoog.github.io/CV/</text>
+  </a>
+</g>
+</svg>
