@@ -3,142 +3,173 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#e9e8e1">
+  <meta name="theme-color" content="#eeeae1">
   <meta name="description" content="Viktors Simonenko — Systems Integration Engineer. Cyber-physical systems, embedded and edge integration, Linux infrastructure, and Industrial IoT.">
   <title>Viktors Simonenko — Systems Integration Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       color-scheme: light;
-      --paper: #e9e8e1;
-      --ink: #17231f;
-      --muted: #65716a;
-      --line: #c8cbc1;
-      --green: #c9f36a;
-      --deep: #20352d;
-      --white: #f5f5ef;
-      --mono: "DM Mono", "SFMono-Regular", Consolas, monospace;
-      --sans: "Manrope", "Helvetica Neue", Arial, sans-serif;
-      --max: 1240px;
+      --paper:#eeeae1; --ink:#191a18; --muted:#77766f; --rule:#c9c4b8;
+      --accent:#b34a32; --blue:#243c82; --gold:#a88b53; --white:#f8f6f0;
+      --max:1320px;
     }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 var(--sans); }
-    a { color: inherit; text-decoration: none; }
-    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
-    .shell { width: min(var(--max), calc(100% - 64px)); margin: 0 auto; }
-    .mono, .eyebrow, .nav, .index, .meta, .tag, .footer-note { font-family: var(--mono); text-transform: uppercase; letter-spacing: .09em; }
-    .topbar { height: 66px; border-bottom: 1px solid var(--line); display:flex; align-items:center; justify-content:space-between; }
-    .brand { font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    .nav { display:flex; gap:28px; font-size:.65rem; color:var(--muted); }
-    .nav a:hover, .text-link:hover { color:#526e27; }
-    .hero { min-height: 610px; display:grid; grid-template-columns: minmax(0, 1fr) 230px; gap:40px; align-items:end; padding: 92px 0 74px; border-bottom:1px solid var(--line); position:relative; }
-    .eyebrow { font-size:.68rem; color:#526e27; font-weight:500; }
-    h1 { font-size:clamp(4.2rem, 10.5vw, 9.6rem); line-height:.88; letter-spacing:-.095em; margin:34px 0 26px; font-weight:800; max-width:900px; }
-    h1 span { display:block; }
-    .role { font-size:clamp(1.05rem,2vw,1.45rem); font-weight:600; letter-spacing:-.04em; margin:0 0 10px; }
-    .discipline { max-width:650px; color:var(--muted); font-size:.98rem; margin:0; }
-    .hero-side { border-left:1px solid var(--line); padding-left:22px; padding-bottom:5px; }
-    .hero-side .meta { font-size:.62rem; color:var(--muted); display:block; margin-bottom:8px; }
-    .hero-side p { font-size:.88rem; margin:0 0 22px; font-weight:600; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
-    .button { display:inline-flex; align-items:center; gap:22px; padding:14px 18px; border:1px solid var(--ink); font:500 .68rem var(--mono); text-transform:uppercase; letter-spacing:.06em; transition:background .2s,color .2s,transform .2s; }
-    .button:hover { background:var(--ink); color:var(--white); transform:translateY(-2px); }
-    .button.primary { background:var(--green); border-color:var(--green); }
-    .button.primary:hover { background:var(--ink); border-color:var(--ink); }
-    .arrow { font-size:1rem; line-height:1; }
-    main { padding-bottom:90px; }
-    .section { display:grid; grid-template-columns:190px minmax(0,1fr); gap:42px; padding:76px 0; border-bottom:1px solid var(--line); }
-    .index { color:#718075; font-size:.67rem; padding-top:7px; }
-    h2 { font-size:clamp(2rem,4vw,3.8rem); line-height:1; letter-spacing:-.075em; margin:0 0 28px; font-weight:700; }
-    .intro { max-width:850px; font-size:clamp(1.05rem,1.7vw,1.35rem); line-height:1.55; letter-spacing:-.035em; margin:0 0 22px; }
-    .body-copy { max-width:790px; color:#58655e; margin:0 0 16px; }
-    .domain-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-top:1px solid var(--line); }
-    .domain { padding:22px 24px 24px 0; border-bottom:1px solid var(--line); min-height:142px; }
-    .domain:nth-child(odd) { border-right:1px solid var(--line); }
-    .domain:nth-child(even) { padding-left:24px; }
-    h3 { font-size:1.02rem; letter-spacing:-.035em; margin:0 0 8px; }
-    .domain p, .project p { color:var(--muted); font-size:.88rem; line-height:1.6; margin:0; max-width:440px; }
-    .projects { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .project { min-height:260px; background:var(--deep); color:var(--white); padding:25px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
-    .project:nth-child(2) { background:#344b3f; }
-    .project:nth-child(3) { background:#d5e0c3; color:var(--ink); }
-    .project .tag { font-size:.59rem; opacity:.72; }
-    .project h3 { font-size:1.7rem; letter-spacing:-.07em; margin:44px 0 10px; }
-    .project p { color:inherit; opacity:.75; }
-    .project-mark { position:absolute; right:20px; top:40px; font:4.5rem/.8 var(--mono); opacity:.12; }
-    .link-row { display:flex; flex-wrap:wrap; gap:10px; }
-    .text-link { border-bottom:1px solid var(--line); padding:0 0 8px; font-size:.9rem; font-weight:600; margin-right:22px; }
-    .availability { background:var(--green); padding:38px; display:grid; grid-template-columns:190px 1fr; gap:42px; align-items:start; }
-    .availability .index { color:#526e27; }
-    .availability h2 { font-size:clamp(1.8rem,3.5vw,3rem); margin-bottom:12px; }
-    .availability p { margin:0; max-width:700px; }
-    footer { padding:26px 0 40px; display:flex; justify-content:space-between; gap:20px; color:var(--muted); font-size:.62rem; }
-    .footer-note { font-size:.6rem; }
-    @media (max-width:760px) {
-      .shell { width:calc(100% - 36px); }
-      .nav { gap:13px; font-size:.57rem; }
-      .hero { min-height:unset; grid-template-columns:1fr; padding:76px 0 48px; gap:38px; }
-      h1 { font-size:clamp(4rem,16vw,7rem); margin-top:28px; }
-      .hero-side { border-left:0; border-top:1px solid var(--line); padding:18px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:0 20px; }
-      .hero-side p { margin-bottom:10px; }
-      .section { grid-template-columns:1fr; gap:20px; padding:54px 0; }
-      .projects { grid-template-columns:1fr; }
-      .project { min-height:220px; }
-      .availability { grid-template-columns:1fr; gap:16px; padding:28px; }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+    .shell{width:min(var(--max),calc(100% - 72px));margin:auto}
+    .topbar{height:74px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);position:relative;z-index:2}
+    .brand{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700}
+    .nav{display:flex;gap:30px;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+    .nav a:hover,.text-link:hover{color:var(--accent)}
+    .hero{min-height:690px;display:grid;grid-template-columns:1fr .9fr;gap:4vw;align-items:center;padding:72px 0 84px;border-bottom:1px solid var(--rule);position:relative;overflow:hidden}
+    .hero-copy{position:relative;z-index:1;max-width:620px}
+    .eyebrow,.meta,.section-kicker,.tag,.footer-note{font-size:.65rem;letter-spacing:.16em;text-transform:uppercase}
+    .eyebrow{color:var(--accent);margin-bottom:34px}
+    h1{font-size:clamp(3.2rem,7vw,7.2rem);line-height:.96;letter-spacing:-.065em;font-weight:500;margin:0 0 26px}
+    h1 span{display:block}
+    .role{font-size:1.05rem;letter-spacing:.02em;margin:0 0 12px}
+    .discipline{max-width:500px;color:var(--muted);font-size:.92rem;margin:0}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+    .button{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:13px 16px;border:1px solid var(--ink);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;transition:background .2s,color .2s}
+    .button:hover{background:var(--ink);color:var(--white)}
+    .button.primary{background:var(--ink);color:var(--white)}
+    .button.primary:hover{background:var(--accent);border-color:var(--accent)}
+    .hero-art{min-height:490px;position:relative;display:grid;place-items:center}
+    .hero-art svg{width:100%;height:auto;max-height:590px;overflow:visible}
+    .art-caption{position:absolute;right:2%;bottom:3%;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
+    .hero-side{display:flex;gap:30px;flex-wrap:wrap;margin-top:38px}
+    .hero-side div{min-width:105px}
+    .meta{display:block;color:var(--muted);margin-bottom:5px}
+    .hero-side p{font-size:.82rem;margin:0}
+    main{padding-bottom:72px}
+    .section{display:grid;grid-template-columns:210px minmax(0,1fr);gap:44px;padding:78px 0;border-bottom:1px solid var(--rule)}
+    .section-kicker{color:var(--accent);padding-top:8px}
+    h2{font-size:clamp(1.9rem,3.8vw,3.6rem);line-height:1.08;letter-spacing:-.045em;font-weight:500;margin:0 0 28px;max-width:850px}
+    .intro{font-size:1.12rem;line-height:1.65;max-width:850px;margin:0 0 20px}
+    .body-copy{max-width:790px;color:#66665f;margin:0 0 15px;font-size:.91rem}
+    .domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule)}
+    .domain{padding:22px 24px 24px 0;border-bottom:1px solid var(--rule);min-height:130px}
+    .domain:nth-child(odd){border-right:1px solid var(--rule)}
+    .domain:nth-child(even){padding-left:24px}
+    h3{font-size:.98rem;font-weight:600;letter-spacing:-.015em;margin:0 0 9px}
+    .domain p,.project p{color:var(--muted);font-size:.85rem;line-height:1.65;margin:0;max-width:440px}
+    .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .project{min-height:285px;padding:24px;position:relative;overflow:hidden;background:#e3ded2;border:1px solid var(--rule);display:flex;flex-direction:column;justify-content:space-between}
+    .project:nth-child(2){background:#e2e5e8}
+    .project:nth-child(3){background:#e8e0d9}
+    .project-art{position:absolute;right:-5px;top:15px;width:150px;height:150px;opacity:.7}
+    .project .tag{position:relative;z-index:1;color:var(--muted)}
+    .project h3{font-size:1.5rem;font-weight:500;letter-spacing:-.04em;margin:70px 0 10px;position:relative;z-index:1}
+    .project p{position:relative;z-index:1;color:#66665f}
+    .link-row{display:flex;flex-wrap:wrap;gap:26px}
+    .text-link{font-size:.84rem;border-bottom:1px solid var(--rule);padding:0 0 8px}
+    .availability{display:grid;grid-template-columns:210px 1fr;gap:44px;padding:42px;background:#1d211f;color:var(--white);position:relative;overflow:hidden}
+    .availability:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(248,246,240,.2);border-radius:50%;right:-190px;top:-250px;box-shadow:0 0 0 42px rgba(248,246,240,.035),0 0 0 84px rgba(248,246,240,.025)}
+    .availability .section-kicker{color:#d39b7c}
+    .availability h2{font-size:clamp(1.8rem,3.3vw,2.9rem);margin-bottom:12px;position:relative;z-index:1}
+    .availability p{max-width:700px;margin:0;color:#d0d0c8;font-size:.9rem;position:relative;z-index:1}
+    footer{padding:26px 0 40px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.65rem}
+    .footer-note{font-size:.6rem}
+    @media(max-width:850px){
+      .shell{width:calc(100% - 42px)}
+      .hero{grid-template-columns:1fr;gap:12px;padding-top:62px}
+      .hero-art{min-height:350px;max-height:430px}
+      .hero-art svg{max-height:430px}
+      .section{grid-template-columns:150px 1fr;gap:28px}
+      .availability{grid-template-columns:150px 1fr;gap:28px}
+      .projects{grid-template-columns:1fr}
+      .project{min-height:220px}
     }
-    @media (max-width:460px) {
-      .nav a:nth-child(2) { display:none; }
-      .domain-grid { grid-template-columns:1fr; }
-      .domain:nth-child(odd) { border-right:0; }
-      .domain:nth-child(even) { padding-left:0; }
-      footer { flex-direction:column; }
-      .button { width:100%; justify-content:space-between; }
+    @media(max-width:560px){
+      .shell{width:calc(100% - 32px)}
+      .topbar{height:64px}
+      .nav{gap:12px;font-size:.58rem}
+      .nav a:nth-child(2){display:none}
+      .hero{padding:54px 0 44px;min-height:unset}
+      h1{font-size:clamp(3.2rem,15vw,5.5rem)}
+      .hero-art{min-height:290px}
+      .hero-side{gap:18px}
+      .section{grid-template-columns:1fr;gap:16px;padding:52px 0}
+      .domain-grid{grid-template-columns:1fr}
+      .domain:nth-child(odd){border-right:0}
+      .domain:nth-child(even){padding-left:0}
+      .availability{grid-template-columns:1fr;gap:15px;padding:28px}
+      footer{flex-direction:column}
+      .button{width:100%}
     }
-    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
   <div class="shell">
     <div class="topbar">
-      <a class="brand" href="#top">VS / Engineering</a>
+      <a class="brand" href="#top">VS — Independent Engineering</a>
       <nav class="nav" aria-label="Main navigation">
-        <a href="#profile">Profile</a><a href="#domains">Expertise</a><a href="#work">R&amp;D</a><a href="#contact">Contact</a>
+        <a href="#profile">Profile</a><a href="#domains">Disciplines</a><a href="#work">R&amp;D</a><a href="#contact">Contact</a>
       </nav>
     </div>
     <header class="hero" id="top">
-      <div>
+      <div class="hero-copy">
         <div class="eyebrow">Independent engineering · Latvia · 2026</div>
-        <h1><span>Viktors</span><span>Simonenko<span style="color:#7b963f">.</span></span></h1>
+        <h1><span>Viktors</span><span>Simonenko</span></h1>
         <p class="role">Systems Integration Engineer</p>
         <p class="discipline">Cyber-Physical Systems · Embedded &amp; Edge Integration · Linux Infrastructure · Industrial IoT</p>
         <div class="hero-actions">
-          <a class="button primary" href="./Viktors_20Simonenko_20_E2_80_94_20Systems_20Integration_20Engineer.pdf">Full CV <span class="arrow">↗</span></a>
-          <a class="button" href="https://vitoog.github.io/Landingpage" target="_blank" rel="noopener noreferrer">Engineering portfolio <span class="arrow">↗</span></a>
+          <a class="button primary" href="./Viktors_20Simonenko_20_E2_80_94_20Systems_20Integration_20Engineer.pdf">Full CV <span>↗</span></a>
+          <a class="button" href="https://vitoog.github.io/Landingpage" target="_blank" rel="noopener noreferrer">Engineering portfolio <span>↗</span></a>
+        </div>
+        <div class="hero-side">
+          <div><span class="meta">Based in</span><p>Latvia</p></div>
+          <div><span class="meta">Engagement</span><p>Remote / Hybrid / B2B</p></div>
+          <div><span class="meta">Focus</span><p>Physical + digital systems</p></div>
         </div>
       </div>
-      <aside class="hero-side">
-        <div><span class="meta">Based in</span><p>Latvia</p></div>
-        <div><span class="meta">Engagement</span><p>Remote / Hybrid / B2B</p></div>
-        <div><span class="meta">Focus</span><p>Systems across physical and digital boundaries</p></div>
-      </aside>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 720 600" role="img">
+          <defs>
+            <linearGradient id="strokeA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#243c82"/><stop offset="1" stop-color="#b34a32"/></linearGradient>
+            <clipPath id="artClip"><rect x="10" y="10" width="700" height="580"/></clipPath>
+          </defs>
+          <g clip-path="url(#artClip)" fill="none">
+            <g stroke="#b9b2a5" stroke-width="1">
+              <path d="M70 45V555M70 45H670M70 555H670M670 45V555"/>
+              <path d="M70 45L670 555M670 45L70 555" opacity=".45"/>
+              <path d="M70 45H441V555H70Z" opacity=".7"/>
+              <path d="M441 45H670V404H441Z" opacity=".7"/>
+              <circle cx="441" cy="404" r="229"/><circle cx="441" cy="404" r="141.6"/><circle cx="441" cy="404" r="87.5"/>
+              <path d="M212 45V404H670M70 263H441"/>
+            </g>
+            <path d="M70 555C70 390 204 263 370 263C536 263 670 390 670 555" stroke="url(#strokeA)" stroke-width="3.2"/>
+            <path d="M112 493C166 372 268 306 383 306C504 306 594 382 631 480" stroke="#b34a32" stroke-width="1.5"/>
+            <path d="M105 155C201 82 269 101 318 169C364 233 370 315 442 346C507 374 587 335 631 278" stroke="#243c82" stroke-width="4" stroke-linecap="round"/>
+            <path d="M120 174C214 110 267 127 306 184C345 242 352 319 427 359" stroke="#243c82" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M185 520C261 451 300 397 354 368C426 330 504 350 561 410" stroke="#b34a32" stroke-width="5" stroke-linecap="round" opacity=".78"/>
+            <path d="M170 525L584 111M230 555L640 145" stroke="#191a18" stroke-width="1.2"/>
+            <path d="M510 67l18 34 36 7-27 25 6 36-33-18-32 18 7-36-27-25 36-7z" stroke="#a88b53" stroke-width="1.4"/>
+            <circle cx="441" cy="404" r="5" fill="#b34a32" stroke="none"/>
+            <circle cx="212" cy="45" r="4" fill="#243c82" stroke="none"/>
+            <path d="M80 80l22-22M80 80l32 2M642 520l-22 22M642 520l-32-2" stroke="#b34a32" stroke-width="2"/>
+          </g>
+        </svg>
+        <div class="art-caption">Form / proportion / movement — study 01</div>
+      </div>
     </header>
     <main>
       <section class="section" id="profile">
-        <div class="index">01 / Profile</div>
+        <div class="section-kicker">01 / Profile</div>
         <div>
-          <h2>Engineering<br>across boundaries.</h2>
+          <h2>Engineering across physical and digital boundaries.</h2>
           <p class="intro">I connect hardware, embedded systems, software, Linux infrastructure, networking, automation, and physical processes into coherent cyber-physical systems.</p>
           <p class="body-copy">My work spans system boundaries—from device interfaces and firmware through Linux/Edge environments, OT/IT integration, control architecture, and data infrastructure. I approach engineering as an end-to-end integration problem, prioritising reliability, observability, deterministic behaviour, and maintainable interfaces.</p>
           <p class="body-copy">Since 2018, I have pursued research and development in controlled-environment agriculture (CEA), exploring the integration of sensing, embedded control, infrastructure, and biological processes. Current independent R&amp;D also includes local-first infrastructure, edge computing, and AI-assisted engineering knowledge systems.</p>
         </div>
       </section>
       <section class="section" id="domains">
-        <div class="index">02 / Expertise</div>
+        <div class="section-kicker">02 / Disciplines</div>
         <div>
-          <h2>Connected disciplines.<br>One system view.</h2>
+          <h2>One system view. Multiple engineering domains.</h2>
           <div class="domain-grid">
             <article class="domain"><h3>Cyber-Physical Systems</h3><p>System architecture, hardware/software boundaries, state and interface integration.</p></article>
             <article class="domain"><h3>Embedded &amp; Hardware Integration</h3><p>Microcontrollers, sensor interfaces, device communication, and firmware integration.</p></article>
@@ -150,18 +181,27 @@
         </div>
       </section>
       <section class="section" id="work">
-        <div class="index">03 / Selected R&amp;D</div>
+        <div class="section-kicker">03 / Selected R&amp;D</div>
         <div>
-          <h2>Research in progress.</h2>
+          <h2>Independent research and development.</h2>
           <div class="projects">
-            <article class="project"><span class="tag">01 · Local-first systems</span><span class="project-mark">E</span><div><h3>ERICA OS</h3><p>Independent R&amp;D into local-first AI and engineering knowledge infrastructure, with an emphasis on controlled execution and local operation.</p></div></article>
-            <article class="project"><span class="tag">02 · Cyber-physical</span><span class="project-mark">C</span><div><h3>CEA Systems</h3><p>Ongoing exploration of cyber-physical systems for controlled-environment agriculture, including sensing, embedded interfaces, and process integration.</p></div></article>
-            <article class="project"><span class="tag">03 · Knowledge systems</span><span class="project-mark">S</span><div><h3>Smart Library</h3><p>Engineering knowledge and research infrastructure for organising technical sources, project lineage, and reusable engineering knowledge.</p></div></article>
+            <article class="project">
+              <svg class="project-art" viewBox="0 0 160 160" aria-hidden="true"><g fill="none" stroke="#243c82" stroke-width="1.2"><circle cx="80" cy="80" r="70"/><circle cx="80" cy="80" r="43"/><path d="M10 80H150M80 10V150M30 30L130 130M130 30L30 130"/></g><path d="M10 120C45 30 100 30 150 100" fill="none" stroke="#b34a32" stroke-width="3"/></svg>
+              <span class="tag">01 · Local-first systems</span><div><h3>ERICA OS</h3><p>Independent R&amp;D into local-first AI and engineering knowledge infrastructure, with an emphasis on controlled execution and local operation.</p></div>
+            </article>
+            <article class="project">
+              <svg class="project-art" viewBox="0 0 160 160" aria-hidden="true"><g fill="none" stroke="#243c82" stroke-width="1.2"><path d="M15 145V15H145V145Z M15 80H145M80 15V145"/><circle cx="80" cy="80" r="48"/><path d="M80 32C110 32 128 50 128 80S110 128 80 128"/></g><path d="M23 132C55 70 93 47 142 30" fill="none" stroke="#b34a32" stroke-width="3"/></svg>
+              <span class="tag">02 · Cyber-physical</span><div><h3>CEA Systems</h3><p>Ongoing exploration of cyber-physical systems for controlled-environment agriculture, including sensing, embedded interfaces, and process integration.</p></div>
+            </article>
+            <article class="project">
+              <svg class="project-art" viewBox="0 0 160 160" aria-hidden="true"><g fill="none" stroke="#243c82" stroke-width="1.2"><path d="M15 15H145V145H15Z M15 48H145M48 15V145M48 48L145 145"/><circle cx="96" cy="96" r="49"/></g><path d="M20 120C55 130 75 55 112 45S142 66 145 80" fill="none" stroke="#b34a32" stroke-width="3"/></svg>
+              <span class="tag">03 · Knowledge systems</span><div><h3>Smart Library</h3><p>Engineering knowledge and research infrastructure for organising technical sources, project lineage, and reusable engineering knowledge.</p></div>
+            </article>
           </div>
         </div>
       </section>
       <section class="section" id="contact">
-        <div class="index">04 / Elsewhere</div>
+        <div class="section-kicker">04 / References</div>
         <div>
           <h2>Explore the work.</h2>
           <div class="link-row">
@@ -173,11 +213,11 @@
         </div>
       </section>
       <section class="availability">
-        <div class="index">05 / Availability</div>
-        <div><h2>Open to meaningful<br>engineering work.</h2><p>Based in Latvia. Available for remote, hybrid, and B2B engagements involving systems integration, Linux/Edge infrastructure, Industrial IoT, and cyber-physical systems engineering.</p></div>
+        <div class="section-kicker">05 / Availability</div>
+        <div><h2>Open to meaningful engineering work.</h2><p>Based in Latvia. Available for remote, hybrid, and B2B engagements involving systems integration, Linux/Edge infrastructure, Industrial IoT, and cyber-physical systems engineering.</p></div>
       </section>
     </main>
-    <footer><span>© 2026 Viktors Simonenko</span><span class="footer-note">Systems Integration Engineer · Built with intent.</span></footer>
+    <footer><span>© 2026 Viktors Simonenko</span><span class="footer-note">Systems Integration Engineer · Independent practice</span></footer>
   </div>
 </body>
 </html>
