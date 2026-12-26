@@ -81,7 +81,6 @@
     .profile-figure{position:relative;display:grid;place-items:center;min-height:260px;isolation:isolate}
     .profile-figure::before{content:"";position:absolute;width:82%;aspect-ratio:1;border:1px solid var(--rule);border-radius:50%;z-index:-1}
     .profile-figure img{width:100%;max-width:290px;height:auto;object-fit:contain;opacity:.72;filter:grayscale(1) contrast(1.12);transform:translate3d(var(--figure-x,0px),var(--figure-y,0px),0);will-change:transform}
-    .figure-caption{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:var(--muted);font-size:.57rem;letter-spacing:.13em;text-transform:uppercase}
     .work-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);gap:30px;align-items:center;margin-bottom:32px}
     .work-heading h2{margin-bottom:20px}
     .work-heading .work-intro{margin:0}
@@ -100,7 +99,6 @@
       .profile-composition{grid-template-columns:1fr}
       .profile-figure{min-height:160px;max-width:210px;margin:6px auto 0}
       .profile-figure img{max-width:175px}
-      .figure-caption{font-size:.52rem}
       .work-heading{grid-template-columns:1fr;gap:6px}
       .work-figure{position:absolute;right:0;top:0;width:100px;min-height:100px;opacity:.35;pointer-events:none}
       .work-figure img{max-height:100px}
@@ -174,7 +172,7 @@
           </div>
           <figure class="profile-figure" data-depth="0.35">
             <img data-parallax="profile" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Order-3_icosahedral_honeycomb_verf.svg" alt="Vertex figure of the order-3 icosahedral honeycomb" loading="lazy" decoding="async">
-            <figcaption class="figure-caption">Icosahedral honeycomb · vertex figure</figcaption>
+            
           </figure>
         </div>
       </section>
