@@ -1,0 +1,71 @@
+name: Build CV v2
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'CV_v2/build_cv.py'
+      - 'CV_v2/CV_v2_SOURCE.md'
+      - 'CV_v2/README.md'
+      - '.github/workflows/build-cv-v2.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
+      - name: Install document build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libreoffice-writer fonts-noto-core poppler-utils
+          python -m pip install --upgrade pip
+          python -m pip install python-docx
+          fc-cache -f
+          fc-match 'Noto Serif'
+
+      - name: Build editable DOCX
+        run: python CV_v2/build_cv.py
+
+      - name: Export and validate selectable-text PDF
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cv-v2-export
+          libreoffice -env:UserInstallation=file:///tmp/lo-profile --headless \
+            --convert-to pdf --outdir /tmp/cv-v2-export \
+            CV_v2/Viktors_Simonenko_Senior_Systems_Architect.docx
+          mv /tmp/cv-v2-export/Viktors_Simonenko_Senior_Systems_Architect.pdf CV_v2/
+          test -s CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
+          pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
+          test "$(pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf | awk '/^Pages:/ {print $2}')" = "2"
+          pdftotext CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf /tmp/cv-v2.txt
+          grep -F 'SENIOR SYSTEMS ARCHITECT' /tmp/cv-v2.txt
+          grep -F 'Automation & Systems Integration Engineer' /tmp/cv-v2.txt
+          grep -F 'ML/DL Systems Integration' /tmp/cv-v2.txt
+          grep -F 'SecOps' /tmp/cv-v2.txt
+          grep -F 'CEA / AgTech' /tmp/cv-v2.txt
+          pdffonts CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
+
+      - name: Commit generated CV files
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add CV_v2/Viktors_Simonenko_Senior_Systems_Architect.docx CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
+          if git diff --cached --quiet; then
+            echo 'CV v2 outputs are already up to date'
+          else
+            git commit -m 'Build CV v2 PDF and editable source'
+            git push origin main
+          fi
