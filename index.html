@@ -70,35 +70,14 @@
     .footer-note{font-size:.59rem}
 
 
-    /* Geometry is integrated into the editorial composition */
+    /* Editorial hero composition */
     .hero{overflow:hidden}
     .hero-copy{max-width:790px;padding-right:clamp(0px,5vw,70px)}
-    .polytope-stage{position:absolute;z-index:0;right:-3%;top:50%;width:min(67vw,900px);height:min(88%,720px);min-height:480px;transform:translateY(-50%);isolation:isolate}
-    .polytope-stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
-    .polytope-stage canvas:active{cursor:grabbing}
-    .polytope-overlay{position:absolute;inset:0;pointer-events:none}
-    .polytope-mark{position:absolute;right:9%;top:8%;font-size:.56rem;letter-spacing:.18em;color:rgba(48,64,61,.66)}
-    .polytope-controls{position:absolute;right:7%;bottom:10%;width:174px;padding:13px 14px;background:rgba(233,229,220,.76);border:1px solid rgba(119,119,111,.28);backdrop-filter:blur(8px);pointer-events:auto}
-    .polytope-controls label{display:flex;justify-content:space-between;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#555a54}
-    .polytope-controls input{width:100%;margin:12px 0 9px;accent-color:var(--rust)}
-    .polytope-actions{display:flex;gap:12px;justify-content:space-between}
-    .polytope-actions button{border:0;border-bottom:1px solid var(--rule);padding:4px 0;background:none;color:var(--ink);font:inherit;font-size:.58rem;cursor:pointer}
-    .polytope-actions button:hover{color:var(--rust)}
-    .polytope-hint{position:absolute;right:8%;bottom:3%;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(70,75,69,.65)}
-    .polytope-fallback{position:absolute;inset:20% 12%;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.8rem}
-    .hero-copy{z-index:1}
-    .work-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);gap:30px;align-items:center;margin-bottom:32px}
-    .work-heading h2{margin-bottom:20px}
-    .work-heading .work-intro{margin:0}
-    .work-figure{position:relative;display:grid;place-items:center;min-height:190px}
-    .work-figure img{width:100%;max-width:230px;max-height:210px;object-fit:contain;opacity:.55;filter:grayscale(1);transform:translate3d(var(--work-x,0px),var(--work-y,0px),0);will-change:transform}
-    .project-list{position:relative}
+
     @media(max-width:850px){
-      .polytope-stage{right:-9%;width:68vw;height:82%;opacity:.9}
       .work-heading{grid-template-columns:minmax(0,1fr) 170px}
     }
     @media(max-width:580px){
-      .polytope-stage{right:-27%;top:47%;width:112vw;height:76%;min-height:430px;opacity:.78}
       .hero-copy{padding-right:0}
       .work-heading{grid-template-columns:1fr;gap:6px}
       .work-figure{position:absolute;right:0;top:0;width:100px;min-height:100px;opacity:.35;pointer-events:none}
@@ -135,20 +114,30 @@
       *,*::before,*::after{transition:none!important;animation:none!important}
     }
   
-    /* 13-cube returns to the hero; recursive geometry is presented separately. */
-    .hero-architecture{position:absolute;right:-1.5%;top:50%;width:min(48vw,640px);aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none;opacity:.24;mix-blend-mode:multiply}
+    /* The 13-cube is the sole geometric feature of the hero. */
+    .hero-architecture{position:absolute;right:-2%;top:50%;width:min(62vw,820px);aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none;opacity:.34;mix-blend-mode:multiply}
     .hero-architecture img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.12)}
-    .geometry-study{padding:76px 0 84px;border-bottom:1px solid var(--rule)}
-    .geometry-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;border-bottom:1px solid var(--rule);padding-bottom:18px}
-    .geometry-heading .eyebrow{margin:0}
-    .geometry-index,.geometry-note{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-    .geometry-index{margin:0}
-    .geometry-stage{position:relative;width:100%;height:clamp(390px,56vw,650px);margin-top:18px;overflow:hidden;isolation:isolate}
-    .geometry-stage canvas{display:block;width:100%;height:100%;pointer-events:none}
-    .geometry-note{margin:12px 0 0;text-align:right;font-size:.54rem;letter-spacing:.12em}
-    .geometry-fallback{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.8rem;text-align:center}
-    @media(max-width:850px){.hero-architecture{right:-8%;width:57vw;opacity:.17}.geometry-study{padding:62px 0 68px}.geometry-stage{height:clamp(350px,64vw,540px)}}
-    @media(max-width:580px){.hero-architecture{right:-25%;top:43%;width:88vw;opacity:.11}.geometry-heading{align-items:flex-start;flex-direction:column;gap:8px}.geometry-stage{height:390px;margin-top:8px}.geometry-note{text-align:left}}
+    .hero-copy{z-index:1}
+    .work-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);gap:30px;align-items:center;margin-bottom:32px}
+    .work-heading h2{margin-bottom:20px}
+    .work-heading .work-intro{margin:0}
+    .work-figure{position:relative;display:grid;place-items:center;min-height:190px}
+    .work-figure img{width:100%;max-width:230px;max-height:210px;object-fit:contain;opacity:.55;filter:grayscale(1);transform:translate3d(var(--work-x,0px),var(--work-y,0px),0);will-change:transform}
+    .project-list{position:relative}
+    @media(max-width:850px){
+      .hero-architecture{right:-7%;width:68vw;opacity:.25}
+      .work-heading{grid-template-columns:minmax(0,1fr) 170px}
+    }
+    @media(max-width:580px){
+      .hero-architecture{right:-20%;top:45%;width:108vw;opacity:.19}
+      .hero-copy{padding-right:0}
+      .work-heading{grid-template-columns:1fr;gap:6px}
+      .work-figure{position:absolute;right:0;top:0;width:100px;min-height:100px;opacity:.35;pointer-events:none}
+      .work-figure img{max-height:100px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .work-figure img{transition:none!important;transform:none!important}
+    }
 
   </style>
 </head>
@@ -177,18 +166,7 @@
       </div>
       <div class="scroll-cue">Scroll to explore ↓</div>
     </header>
-    <section class="geometry-study" aria-label="Recursive geometric study">
-      <div class="geometry-heading">
-        <p class="eyebrow">Independent geometric study</p>
-        <p class="geometry-index">33 DIRECTIONS / RECURSIVE FIELD</p>
-      </div>
-      <div class="geometry-stage">
-        <canvas id="polytope-canvas" aria-label="Slowly rotating recursive three-dimensional geometric structure"></canvas>
-        <div class="geometry-fallback" id="polytope-fallback" hidden>Interactive geometry could not be loaded in this browser.</div>
-      </div>
-      <p class="geometry-note">Procedural recursive geometry · conceptual visual model</p>
-    </section>
-    <main>
+<main>
       <section class="section" id="profile">
         <div class="kicker">01 / Profile</div>
         <div class="section-content profile-composition">
@@ -260,166 +238,6 @@
     </main>
     <footer><span>© 2026 Viktors Simonenko</span><span class="footer-note">Systems Integration Engineer · Independent practice</span></footer>
   </div>
-
-  <script>
-    (() => {
-      const canvas=document.getElementById('polytope-canvas');
-      const fallback=document.getElementById('polytope-fallback');
-      if(!canvas) return;
-
-      const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
-      if(!ctx){
-        if(fallback){fallback.hidden=false;fallback.textContent='Canvas rendering is unavailable in this browser.';}
-        canvas.hidden=true;
-        return;
-      }
-
-      const TAU=Math.PI*2;
-      const palette=['#a34f39','#537c79','#b29a69'];
-      const points=[];
-      const edges=[];
-      const primary=[];
-      const addPoint=(p,level)=>{const index=points.length;points.push({x:p.x,y:p.y,z:p.z,level});return index;};
-      const addEdge=(a,b,level,bend=0.16)=>edges.push({a,b,level,bend});
-
-      function fibonacciSphere(count,radius){
-        const result=[],golden=Math.PI*(3-Math.sqrt(5));
-        for(let i=0;i<count;i++){
-          const y=1-(i/(count-1))*2;
-          const ring=Math.sqrt(1-y*y),angle=golden*i;
-          result.push({x:Math.cos(angle)*ring*radius,y:y*radius,z:Math.sin(angle)*ring*radius});
-        }
-        return result;
-      }
-      function normalize(v){
-        const length=Math.hypot(v.x,v.y,v.z)||1;
-        return {x:v.x/length,y:v.y/length,z:v.z/length};
-      }
-      function cross(a,b){return {x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x};}
-      function add(a,b){return {x:a.x+b.x,y:a.y+b.y,z:a.z+b.z};}
-      function scale(a,s){return {x:a.x*s,y:a.y*s,z:a.z*s};}
-
-      function recurse(center,normal,radius,level,parentIndex){
-        if(level<=0)return;
-        const helper=Math.abs(normal.y)<.88?{x:0,y:1,z:0}:{x:1,y:0,z:0};
-        const u=normalize(cross(normal,helper)),v=normalize(cross(normal,u));
-        const children=[];
-        for(let i=0;i<5;i++){
-          const angle=i/5*TAU+.23;
-          const tangent=add(scale(u,Math.cos(angle)),scale(v,Math.sin(angle)));
-          const child=add(add(center,scale(tangent,radius)),scale(normal,radius*.19));
-          const index=addPoint(child,level===2?1:2);
-          children.push({point:child,index});
-          addEdge(parentIndex,index,level===2?1:2,.2);
-        }
-        for(let i=0;i<5;i++)addEdge(children[i].index,children[(i+1)%5].index,level===2?1:2,.28);
-        if(level>1)for(const child of children)recurse(child.point,normalize({x:child.point.x-center.x,y:child.point.y-center.y,z:child.point.z-center.z}),radius*.39,level-1,child.index);
-      }
-
-      const dirs=fibonacciSphere(33,2.08);
-      dirs.forEach((p)=>primary.push(addPoint(p,0)));
-      dirs.forEach((p,i)=>{
-        const nearest=dirs.map((q,j)=>({j,d:(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2}))
-          .filter(v=>v.j!==i).sort((a,b)=>a.d-b.d).slice(0,4);
-        nearest.forEach(v=>{if(i<v.j)addEdge(primary[i],primary[v.j],0,.12);});
-      });
-      dirs.forEach((p,i)=>recurse(p,normalize(p),.34,2,primary[i]));
-
-      const shell=[];
-      for(let lat=1;lat<7;lat++){
-        const phi=Math.PI*lat/7,ring=[];
-        for(let j=0;j<=96;j++){
-          const theta=TAU*j/96;
-          ring.push({x:2.48*Math.sin(phi)*Math.cos(theta),y:2.48*Math.cos(phi),z:2.48*Math.sin(phi)*Math.sin(theta)});
-        }
-        shell.push(ring);
-      }
-      for(let lon=0;lon<12;lon++){
-        const theta=TAU*lon/12,ring=[];
-        for(let j=0;j<=72;j++){
-          const phi=Math.PI*j/72;
-          ring.push({x:2.48*Math.sin(phi)*Math.cos(theta),y:2.48*Math.cos(phi),z:2.48*Math.sin(phi)*Math.sin(theta)});
-        }
-        shell.push(ring);
-      }
-
-      let width=1,height=1,dpr=1,visible=true,last=0,angle=0;
-      const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      function resize(){
-        const rect=canvas.getBoundingClientRect();
-        width=Math.max(1,rect.width);height=Math.max(1,rect.height);
-        dpr=Math.min(window.devicePixelRatio||1,1.5);
-        canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
-        ctx.setTransform(dpr,0,0,dpr,0,0);
-        draw();
-      }
-      function rotate(p){
-        const cy=Math.cos(angle),sy=Math.sin(angle);
-        const cx=Math.cos(Math.sin(angle*.57)*.13),sx=Math.sin(Math.sin(angle*.57)*.13);
-        const x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy;
-        return {x,y:p.y*cx-z*sx,z:p.y*sx+z*cx};
-      }
-      function project(p){
-        const q=rotate(p),focal=Math.min(width,height)*1.12;
-        const perspective=focal/(focal+q.z*1.35+5.1);
-        return {x:width*.5+q.x*focal/(q.z+7.1),y:height*.5-q.y*focal/(q.z+7.1),z:q.z,scale:perspective};
-      }
-      function strokeCurve(a,b,level,bend,alphaBoost=1){
-        const pa=project(a),pb=project(b);
-        const mid={x:(a.x+b.x)*.5*(1-bend),y:(a.y+b.y)*.5*(1-bend),z:(a.z+b.z)*.5*(1-bend)};
-        const pm=project(mid),color=palette[level];
-        ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.quadraticCurveTo(pm.x,pm.y,pb.x,pb.y);
-        ctx.strokeStyle=color;ctx.globalAlpha=(level===0?.34:level===1?.2:.12)*alphaBoost;
-        ctx.lineWidth=level===0?1.05:level===1?.72:.55;
-        ctx.shadowColor=color;ctx.shadowBlur=level===0?5:2;ctx.stroke();
-        ctx.shadowBlur=0;ctx.globalAlpha=1;
-      }
-      function draw(){
-        ctx.clearRect(0,0,width,height);
-        const centerX=width*.5,centerY=height*.5,base=Math.min(width,height);
-        const glow=ctx.createRadialGradient(centerX,centerY,base*.03,centerX,centerY,base*.48);
-        glow.addColorStop(0,'rgba(178,154,105,0.075)');glow.addColorStop(1,'rgba(178,154,105,0)');
-        ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
-
-        shell.forEach(ring=>{
-          ctx.beginPath();
-          ring.forEach((p,i)=>{const q=project(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});
-          ctx.strokeStyle='#71817a';ctx.globalAlpha=.075;ctx.lineWidth=.55;ctx.stroke();ctx.globalAlpha=1;
-        });
-
-        const ordered=edges.map(edge=>({edge,depth:(points[edge.a].z+points[edge.b].z)*.5}))
-          .sort((a,b)=>a.depth-b.depth);
-        ordered.forEach(({edge})=>strokeCurve(points[edge.a],points[edge.b],edge.level,edge.bend));
-
-        const projected=points.map((p,index)=>({p,q:project(p),index})).sort((a,b)=>a.q.z-b.q.z);
-        projected.forEach(({p,q})=>{
-          const radius=(p.level===0?2.15:p.level===1?1.35:.9)*Math.max(.7,Math.min(1.35,7.2/(q.z+7.2)));
-          const color=palette[p.level];
-          ctx.beginPath();ctx.arc(q.x,q.y,radius,0,TAU);
-          ctx.fillStyle=color;ctx.globalAlpha=p.level===0?.88:.58;ctx.shadowColor=color;ctx.shadowBlur=p.level===0?9:4;ctx.fill();
-          ctx.shadowBlur=0;ctx.globalAlpha=1;
-        });
-
-        const core=project({x:0,y:0,z:0});
-        const coreGlow=ctx.createRadialGradient(core.x,core.y,0,core.x,core.y,base*.055);
-        coreGlow.addColorStop(0,'rgba(178,154,105,.24)');coreGlow.addColorStop(1,'rgba(178,154,105,0)');
-        ctx.fillStyle=coreGlow;ctx.beginPath();ctx.arc(core.x,core.y,base*.055,0,TAU);ctx.fill();
-      }
-      const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
-      const visibilityObserver=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;},{threshold:.01});
-      visibilityObserver.observe(canvas);
-      function animate(time){
-        requestAnimationFrame(animate);
-        const dt=Math.min((time-last)/1000||0,.04);last=time;
-        if(visible&&!document.hidden){
-          if(!reduced)angle+=dt*.105;
-          draw();
-        }
-      }
-      resize();
-      requestAnimationFrame(animate);
-    })();
-  </script>
 
 </body>
 </html>
