@@ -234,35 +234,182 @@
     <footer><span>© 2026 Viktors Simonenko</span><span class="footer-note">Systems Integration Engineer · Independent practice</span></footer>
   </div>
 
-  <script>
-    (() => {
-      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-      if (reduceMotion || coarsePointer) return;
-      const layers = [
-        {selector: '.hero-architecture img', x: '--hero-x', y: '--hero-y', depth: 0.42},
-        {selector: '.work-figure img', x: '--work-x', y: '--work-y', depth: 0.18}
-      ].map(layer => ({...layer, element: document.querySelector(layer.selector)})).filter(layer => layer.element);
-      let pointerX = innerWidth / 2, pointerY = innerHeight / 2, frame = 0;
-      const render = () => {
-        frame = 0;
-        for (const layer of layers) {
-          const rect = layer.element.getBoundingClientRect();
-          if (rect.bottom < -120 || rect.top > innerHeight + 120) continue;
-          const dx = (pointerX - innerWidth / 2) * layer.depth * 0.018;
-          const dy = (pointerY - innerHeight / 2) * layer.depth * 0.018;
-          const scroll = (rect.top + rect.height / 2 - innerHeight / 2) * layer.depth * -0.009;
-          layer.element.style.setProperty(layer.x, dx.toFixed(2) + 'px');
-          layer.element.style.setProperty(layer.y, (dy + scroll).toFixed(2) + 'px');
+  <script type="module">
+    const canvas = document.getElementById('polytope-canvas');
+    const fallback = document.getElementById('polytope-fallback');
+    const depthInput = document.getElementById('recursion-depth');
+    const depthOutput = document.getElementById('recursion-value');
+    const rotationButton = document.getElementById('rotation-toggle');
+    const resetButton = document.getElementById('geometry-reset');
+
+    try {
+      const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 100);
+      camera.position.z = 7.8;
+      const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true, powerPreference:'low-power'});
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.6));
+      renderer.setClearColor(0x000000, 0);
+      const root = new THREE.Group();
+      const object = new THREE.Group();
+      root.add(object);
+      scene.add(root);
+
+      const colors = [new THREE.Color('#a34f39'), new THREE.Color('#537c79'), new THREE.Color('#b29a69')];
+      const primary = [];
+      const pairs = new Set();
+      let lines, points, boundary;
+
+      function fibonacciSphere(count, radius) {
+        const result = [];
+        const golden = Math.PI * (3 - Math.sqrt(5));
+        for (let i=0; i<count; i++) {
+          const y = 1 - (i/(count-1))*2;
+          const ring = Math.sqrt(1-y*y);
+          const angle = golden*i;
+          result.push(new THREE.Vector3(Math.cos(angle)*ring, y, Math.sin(angle)*ring).multiplyScalar(radius));
         }
-      };
-      const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
-      window.addEventListener('pointermove', event => { pointerX = event.clientX; pointerY = event.clientY; schedule(); }, {passive:true});
-      window.addEventListener('scroll', schedule, {passive:true});
-      window.addEventListener('resize', schedule, {passive:true});
-      schedule();
-    })();
-  </script>
+        return result;
+      }
+
+      function makeGeometry(depth) {
+        const pointPositions=[], pointColors=[], linePositions=[], lineColors=[];
+        function addPoint(p, level) {
+          pointPositions.push(p.x,p.y,p.z);
+          const c=colors[Math.min(level,2)];
+          pointColors.push(c.r,c.g,c.b);
+        }
+        function addCurve(a,b,level,bend) {
+          const mid=a.clone().add(b).multiplyScalar(0.5).multiplyScalar(1-bend);
+          const curve=new THREE.QuadraticBezierCurve3(a,mid,b);
+          const path=curve.getPoints(7);
+          const c=colors[Math.min(level,2)];
+          for(let i=0;i<path.length-1;i++) {
+            linePositions.push(path[i].x,path[i].y,path[i].z,path[i+1].x,path[i+1].y,path[i+1].z);
+            for(let k=0;k<2;k++) lineColors.push(c.r,c.g,c.b);
+          }
+        }
+        function basis(normal) {
+          const helper=Math.abs(normal.y)<0.88 ? new THREE.Vector3(0,1,0) : new THREE.Vector3(1,0,0);
+          const u=new THREE.Vector3().crossVectors(normal,helper).normalize();
+          const v=new THREE.Vector3().crossVectors(normal,u).normalize();
+          return [u,v];
+        }
+        function recurse(center,normal,radius,level) {
+          if(level<=0) return;
+          const frame=basis(normal), u=frame[0], v=frame[1], children=[];
+          for(let i=0;i<5;i++) {
+            const angle=(i/5)*Math.PI*2+0.23;
+            const tangent=u.clone().multiplyScalar(Math.cos(angle)).add(v.clone().multiplyScalar(Math.sin(angle)));
+            const child=center.clone().add(tangent.multiplyScalar(radius)).add(normal.clone().multiplyScalar(radius*0.19));
+            children.push(child);
+            addPoint(child,level===2?1:2);
+            addCurve(center,child,level===2?1:2,0.2);
+          }
+          for(let i=0;i<5;i++) addCurve(children[i],children[(i+1)%5],level===2?1:2,0.28);
+          if(level>1) for(const child of children) recurse(child,child.clone().sub(center).normalize(),radius*0.39,level-1);
+        }
+
+        primary.forEach(p=>addPoint(p,0));
+        pairs.forEach(pair=>{
+          const ij=pair.split(':').map(Number);
+          addCurve(primary[ij[0]],primary[ij[1]],0,0.12);
+        });
+        primary.forEach(p=>recurse(p,p.clone().normalize(),0.34,depth));
+
+        const lg=new THREE.BufferGeometry();
+        lg.setAttribute('position',new THREE.Float32BufferAttribute(linePositions,3));
+        lg.setAttribute('color',new THREE.Float32BufferAttribute(lineColors,3));
+        const ln=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:0.66}));
+        const pg=new THREE.BufferGeometry();
+        pg.setAttribute('position',new THREE.Float32BufferAttribute(pointPositions,3));
+        pg.setAttribute('color',new THREE.Float32BufferAttribute(pointColors,3));
+        const pt=new THREE.Points(pg,new THREE.PointsMaterial({vertexColors:true,size:0.026,sizeAttenuation:true,transparent:true,opacity:0.92}));
+        return {ln,pt};
+      }
+
+      primary.push(...fibonacciSphere(33,2.18));
+      primary.forEach((p,i)=>{
+        const nearest=primary.map((q,j)=>({j,d:p.distanceToSquared(q)})).filter(x=>x.j!==i).sort((a,b)=>a.d-b.d).slice(0,4);
+        nearest.forEach(item=>pairs.add([Math.min(i,item.j),Math.max(i,item.j)].join(':')));
+      });
+
+      function rebuild(depth) {
+        if(lines) { object.remove(lines); lines.geometry.dispose(); lines.material.dispose(); }
+        if(points) { object.remove(points); points.geometry.dispose(); points.material.dispose(); }
+        const result=makeGeometry(depth);
+        lines=result.ln; points=result.pt;
+        object.add(lines,points);
+      }
+      rebuild(Number(depthInput.value));
+
+      // The boundary is a Poincare-inspired visual cue, not an exact metric construction.
+      boundary=new THREE.Mesh(new THREE.SphereGeometry(2.62,48,32),new THREE.MeshBasicMaterial({color:0x71817a,wireframe:true,transparent:true,opacity:0.055}));
+      object.add(boundary);
+
+      function resize() {
+        const rect=canvas.getBoundingClientRect();
+        const width=Math.max(1,rect.width), height=Math.max(1,rect.height);
+        renderer.setSize(width,height,false);
+        camera.aspect=width/height;
+        camera.updateProjectionMatrix();
+      }
+      const observer=new ResizeObserver(resize);
+      observer.observe(canvas);
+      resize();
+
+      let dragging=false, previousX=0, previousY=0;
+      let autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let targetX=0.12, targetY=-0.28, zoom=7.8;
+      canvas.addEventListener('pointerdown',event=>{
+        dragging=true; previousX=event.clientX; previousY=event.clientY;
+        canvas.setPointerCapture(event.pointerId);
+      });
+      canvas.addEventListener('pointermove',event=>{
+        if(!dragging) return;
+        targetY+=(event.clientX-previousX)*0.006;
+        targetX+=(event.clientY-previousY)*0.006;
+        previousX=event.clientX; previousY=event.clientY;
+      });
+      function endDrag(){dragging=false;}
+      canvas.addEventListener('pointerup',endDrag);
+      canvas.addEventListener('pointercancel',endDrag);
+      canvas.addEventListener('wheel',event=>{
+        event.preventDefault();
+        zoom=THREE.MathUtils.clamp(zoom+event.deltaY*0.004,4.2,12);
+      },{passive:false});
+
+      depthInput.addEventListener('input',()=>{
+        depthOutput.value=depthInput.value;
+        rebuild(Number(depthInput.value));
+      });
+      rotationButton.addEventListener('click',()=>{
+        autoRotate=!autoRotate;
+        rotationButton.textContent=autoRotate?'Pause rotation':'Resume rotation';
+        rotationButton.setAttribute('aria-pressed',String(autoRotate));
+      });
+      resetButton.addEventListener('click',()=>{
+        targetX=0.12; targetY=-0.28; zoom=7.8;
+      });
+
+      let previousTime=0;
+      function animate(time) {
+        requestAnimationFrame(animate);
+        const delta=Math.min((time-previousTime)/1000||0,0.04);
+        previousTime=time;
+        if(autoRotate) targetY+=delta*0.12;
+        root.rotation.x+=(targetX-root.rotation.x)*0.055;
+        root.rotation.y+=(targetY-root.rotation.y)*0.055;
+        camera.position.z+=(zoom-camera.position.z)*0.08;
+        renderer.render(scene,camera);
+      }
+      requestAnimationFrame(animate);
+    } catch(error) {
+      console.error('Interactive geometry renderer unavailable:',error);
+      if(fallback) fallback.hidden=false;
+      if(canvas) canvas.hidden=true;
+    }
+  </script>t>
 
 </body>
 </html>
