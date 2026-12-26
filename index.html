@@ -261,96 +261,164 @@
     <footer><span>© 2026 Viktors Simonenko</span><span class="footer-note">Systems Integration Engineer · Independent practice</span></footer>
   </div>
 
-  <script type="module">
-    const canvas=document.getElementById('polytope-canvas');
-    const fallback=document.getElementById('polytope-fallback');
-    try {
-      const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js');
-      const scene=new THREE.Scene();
-      const camera=new THREE.PerspectiveCamera(32,1,0.1,100);
-      camera.position.set(0,0,7.5);
-      const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'});
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
-      renderer.setClearColor(0x000000,0);
-      const root=new THREE.Group(), sculpture=new THREE.Group();
-      root.add(sculpture); scene.add(root);
-      const colors=[new THREE.Color('#a34f39'),new THREE.Color('#537c79'),new THREE.Color('#b29a69')];
-      const primary=[],pairs=new Set();
+  <script>
+    (() => {
+      const canvas=document.getElementById('polytope-canvas');
+      const fallback=document.getElementById('polytope-fallback');
+      if(!canvas) return;
+
+      const ctx=canvas.getContext('2d',{alpha:true,desynchronized:true});
+      if(!ctx){
+        if(fallback){fallback.hidden=false;fallback.textContent='Canvas rendering is unavailable in this browser.';}
+        canvas.hidden=true;
+        return;
+      }
+
+      const TAU=Math.PI*2;
+      const palette=['#a34f39','#537c79','#b29a69'];
+      const points=[];
+      const edges=[];
+      const primary=[];
+      const addPoint=(p,level)=>{const index=points.length;points.push({x:p.x,y:p.y,z:p.z,level});return index;};
+      const addEdge=(a,b,level,bend=0.16)=>edges.push({a,b,level,bend});
+
       function fibonacciSphere(count,radius){
         const result=[],golden=Math.PI*(3-Math.sqrt(5));
         for(let i=0;i<count;i++){
-          const y=1-(i/(count-1))*2,ring=Math.sqrt(1-y*y),angle=golden*i;
-          result.push(new THREE.Vector3(Math.cos(angle)*ring,y,Math.sin(angle)*ring).multiplyScalar(radius));
+          const y=1-(i/(count-1))*2;
+          const ring=Math.sqrt(1-y*y),angle=golden*i;
+          result.push({x:Math.cos(angle)*ring*radius,y:y*radius,z:Math.sin(angle)*ring*radius});
         }
         return result;
       }
-      function makeGeometry(){
-        const pp=[],pc=[],lp=[],lc=[];
-        function addPoint(p,level){
-          pp.push(p.x,p.y,p.z);const c=colors[Math.min(level,2)];pc.push(c.r,c.g,c.b);
-        }
-        function addCurve(a,b,level,bend){
-          const mid=a.clone().add(b).multiplyScalar(.5*(1-bend));
-          const path=new THREE.QuadraticBezierCurve3(a,mid,b).getPoints(9),c=colors[Math.min(level,2)];
-          for(let i=0;i<path.length-1;i++){
-            lp.push(path[i].x,path[i].y,path[i].z,path[i+1].x,path[i+1].y,path[i+1].z);
-            for(let k=0;k<2;k++)lc.push(c.r,c.g,c.b);
-          }
-        }
-        function basis(n){
-          const helper=Math.abs(n.y)<.88?new THREE.Vector3(0,1,0):new THREE.Vector3(1,0,0);
-          const u=new THREE.Vector3().crossVectors(n,helper).normalize();
-          return [u,new THREE.Vector3().crossVectors(n,u).normalize()];
-        }
-        function recurse(center,normal,radius,level){
-          if(level<=0)return;
-          const [u,v]=basis(normal),children=[];
-          for(let i=0;i<5;i++){
-            const angle=i/5*Math.PI*2+.23;
-            const tangent=u.clone().multiplyScalar(Math.cos(angle)).add(v.clone().multiplyScalar(Math.sin(angle)));
-            const child=center.clone().add(tangent.multiplyScalar(radius)).add(normal.clone().multiplyScalar(radius*.19));
-            children.push(child);addPoint(child,level===2?1:2);addCurve(center,child,level===2?1:2,.2);
-          }
-          for(let i=0;i<5;i++)addCurve(children[i],children[(i+1)%5],level===2?1:2,.28);
-          if(level>1)for(const child of children)recurse(child,child.clone().sub(center).normalize(),radius*.39,level-1);
-        }
-        primary.forEach(p=>addPoint(p,0));
-        pairs.forEach(pair=>{const [i,j]=pair.split(':').map(Number);addCurve(primary[i],primary[j],0,.12)});
-        primary.forEach(p=>recurse(p,p.clone().normalize(),.34,2));
-        const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));lg.setAttribute('color',new THREE.Float32BufferAttribute(lc,3));
-        const lines=new THREE.LineSegments(lg,new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.54,depthWrite:false}));
-        const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));pg.setAttribute('color',new THREE.Float32BufferAttribute(pc,3));
-        const points=new THREE.Points(pg,new THREE.PointsMaterial({vertexColors:true,size:.034,sizeAttenuation:true,transparent:true,opacity:.94,depthWrite:false}));
-        return {lines,points};
+      function normalize(v){
+        const length=Math.hypot(v.x,v.y,v.z)||1;
+        return {x:v.x/length,y:v.y/length,z:v.z/length};
       }
-      primary.push(...fibonacciSphere(33,2.08));
-      primary.forEach((p,i)=>primary.map((q,j)=>({j,d:p.distanceToSquared(q)})).filter(x=>x.j!==i).sort((a,b)=>a.d-b.d).slice(0,4).forEach(x=>pairs.add([Math.min(i,x.j),Math.max(i,x.j)].join(':'))));
-      const geometry=makeGeometry();sculpture.add(geometry.lines,geometry.points);
-      sculpture.add(new THREE.Mesh(new THREE.IcosahedronGeometry(2.48,2),new THREE.MeshBasicMaterial({color:0x71817a,wireframe:true,transparent:true,opacity:.045,depthWrite:false})));
-      sculpture.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.16,1),new THREE.MeshBasicMaterial({color:0xb29a69,transparent:true,opacity:.72})));
-      function resize(){
-        const r=canvas.getBoundingClientRect(),w=Math.max(1,r.width),h=Math.max(1,r.height);
-        renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
+      function cross(a,b){return {x:a.y*b.z-a.z*b.y,y:a.z*b.x-a.x*b.z,z:a.x*b.y-a.y*b.x};}
+      function add(a,b){return {x:a.x+b.x,y:a.y+b.y,z:a.z+b.z};}
+      function scale(a,s){return {x:a.x*s,y:a.y*s,z:a.z*s};}
+
+      function recurse(center,normal,radius,level,parentIndex){
+        if(level<=0)return;
+        const helper=Math.abs(normal.y)<.88?{x:0,y:1,z:0}:{x:1,y:0,z:0};
+        const u=normalize(cross(normal,helper)),v=normalize(cross(normal,u));
+        const children=[];
+        for(let i=0;i<5;i++){
+          const angle=i/5*TAU+.23;
+          const tangent=add(scale(u,Math.cos(angle)),scale(v,Math.sin(angle)));
+          const child=add(add(center,scale(tangent,radius)),scale(normal,radius*.19));
+          const index=addPoint(child,level===2?1:2);
+          children.push({point:child,index});
+          addEdge(parentIndex,index,level===2?1:2,.2);
+        }
+        for(let i=0;i<5;i++)addEdge(children[i].index,children[(i+1)%5].index,level===2?1:2,.28);
+        if(level>1)for(const child of children)recurse(child.point,normalize({x:child.point.x-center.x,y:child.point.y-center.y,z:child.point.z-center.z}),radius*.39,level-1,child.index);
       }
-      const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);resize();
+
+      const dirs=fibonacciSphere(33,2.08);
+      dirs.forEach((p)=>primary.push(addPoint(p,0)));
+      dirs.forEach((p,i)=>{
+        const nearest=dirs.map((q,j)=>({j,d:(p.x-q.x)**2+(p.y-q.y)**2+(p.z-q.z)**2}))
+          .filter(v=>v.j!==i).sort((a,b)=>a.d-b.d).slice(0,4);
+        nearest.forEach(v=>{if(i<v.j)addEdge(primary[i],primary[v.j],0,.12);});
+      });
+      dirs.forEach((p,i)=>recurse(p,normalize(p),.34,2,primary[i]));
+
+      const shell=[];
+      for(let lat=1;lat<7;lat++){
+        const phi=Math.PI*lat/7,ring=[];
+        for(let j=0;j<=96;j++){
+          const theta=TAU*j/96;
+          ring.push({x:2.48*Math.sin(phi)*Math.cos(theta),y:2.48*Math.cos(phi),z:2.48*Math.sin(phi)*Math.sin(theta)});
+        }
+        shell.push(ring);
+      }
+      for(let lon=0;lon<12;lon++){
+        const theta=TAU*lon/12,ring=[];
+        for(let j=0;j<=72;j++){
+          const phi=Math.PI*j/72;
+          ring.push({x:2.48*Math.sin(phi)*Math.cos(theta),y:2.48*Math.cos(phi),z:2.48*Math.sin(phi)*Math.sin(theta)});
+        }
+        shell.push(ring);
+      }
+
+      let width=1,height=1,dpr=1,visible=true,last=0,angle=0;
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      let visible=true;
-      const visibilityObserver=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true},{threshold:.01});
+      function resize(){
+        const rect=canvas.getBoundingClientRect();
+        width=Math.max(1,rect.width);height=Math.max(1,rect.height);
+        dpr=Math.min(window.devicePixelRatio||1,1.5);
+        canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+        ctx.setTransform(dpr,0,0,dpr,0,0);
+        draw();
+      }
+      function rotate(p){
+        const cy=Math.cos(angle),sy=Math.sin(angle);
+        const cx=Math.cos(Math.sin(angle*.57)*.13),sx=Math.sin(Math.sin(angle*.57)*.13);
+        const x=p.x*cy-p.z*sy,z=p.x*sy+p.z*cy;
+        return {x,y:p.y*cx-z*sx,z:p.y*sx+z*cx};
+      }
+      function project(p){
+        const q=rotate(p),focal=Math.min(width,height)*1.12;
+        const perspective=focal/(focal+q.z*1.35+5.1);
+        return {x:width*.5+q.x*focal/(q.z+7.1),y:height*.5-q.y*focal/(q.z+7.1),z:q.z,scale:perspective};
+      }
+      function strokeCurve(a,b,level,bend,alphaBoost=1){
+        const pa=project(a),pb=project(b);
+        const mid={x:(a.x+b.x)*.5*(1-bend),y:(a.y+b.y)*.5*(1-bend),z:(a.z+b.z)*.5*(1-bend)};
+        const pm=project(mid),color=palette[level];
+        ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.quadraticCurveTo(pm.x,pm.y,pb.x,pb.y);
+        ctx.strokeStyle=color;ctx.globalAlpha=(level===0?.34:level===1?.2:.12)*alphaBoost;
+        ctx.lineWidth=level===0?1.05:level===1?.72:.55;
+        ctx.shadowColor=color;ctx.shadowBlur=level===0?5:2;ctx.stroke();
+        ctx.shadowBlur=0;ctx.globalAlpha=1;
+      }
+      function draw(){
+        ctx.clearRect(0,0,width,height);
+        const centerX=width*.5,centerY=height*.5,base=Math.min(width,height);
+        const glow=ctx.createRadialGradient(centerX,centerY,base*.03,centerX,centerY,base*.48);
+        glow.addColorStop(0,'rgba(178,154,105,0.075)');glow.addColorStop(1,'rgba(178,154,105,0)');
+        ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
+
+        shell.forEach(ring=>{
+          ctx.beginPath();
+          ring.forEach((p,i)=>{const q=project(p);if(i===0)ctx.moveTo(q.x,q.y);else ctx.lineTo(q.x,q.y);});
+          ctx.strokeStyle='#71817a';ctx.globalAlpha=.075;ctx.lineWidth=.55;ctx.stroke();ctx.globalAlpha=1;
+        });
+
+        const ordered=edges.map(edge=>({edge,depth:(points[edge.a].z+points[edge.b].z)*.5}))
+          .sort((a,b)=>a.depth-b.depth);
+        ordered.forEach(({edge})=>strokeCurve(points[edge.a],points[edge.b],edge.level,edge.bend));
+
+        const projected=points.map((p,index)=>({p,q:project(p),index})).sort((a,b)=>a.q.z-b.q.z);
+        projected.forEach(({p,q})=>{
+          const radius=(p.level===0?2.15:p.level===1?1.35:.9)*Math.max(.7,Math.min(1.35,7.2/(q.z+7.2)));
+          const color=palette[p.level];
+          ctx.beginPath();ctx.arc(q.x,q.y,radius,0,TAU);
+          ctx.fillStyle=color;ctx.globalAlpha=p.level===0?.88:.58;ctx.shadowColor=color;ctx.shadowBlur=p.level===0?9:4;ctx.fill();
+          ctx.shadowBlur=0;ctx.globalAlpha=1;
+        });
+
+        const core=project({x:0,y:0,z:0});
+        const coreGlow=ctx.createRadialGradient(core.x,core.y,0,core.x,core.y,base*.055);
+        coreGlow.addColorStop(0,'rgba(178,154,105,.24)');coreGlow.addColorStop(1,'rgba(178,154,105,0)');
+        ctx.fillStyle=coreGlow;ctx.beginPath();ctx.arc(core.x,core.y,base*.055,0,TAU);ctx.fill();
+      }
+      const resizeObserver=new ResizeObserver(resize);resizeObserver.observe(canvas);
+      const visibilityObserver=new IntersectionObserver(entries=>{visible=entries[0]?.isIntersecting??true;},{threshold:.01});
       visibilityObserver.observe(canvas);
-      let last=0;
       function animate(time){
         requestAnimationFrame(animate);
         const dt=Math.min((time-last)/1000||0,.04);last=time;
         if(visible&&!document.hidden){
-          if(!reduced){root.rotation.y+=dt*.105;root.rotation.x=Math.sin(time*.00012)*.075;sculpture.rotation.z=Math.sin(time*.00016)*.035;}
-          renderer.render(scene,camera);
+          if(!reduced)angle+=dt*.105;
+          draw();
         }
       }
+      resize();
       requestAnimationFrame(animate);
-    }catch(error){
-      console.error('Recursive geometry renderer unavailable:',error);
-      if(fallback)fallback.hidden=false;if(canvas)canvas.hidden=true;
-    }
+    })();
   </script>
 
 </body>
