@@ -68,6 +68,29 @@
     .availability p{max-width:700px;color:#cbc9c0;font-size:.9rem;margin:0}
     footer{padding:26px 0 42px;display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:.64rem}
     .footer-note{font-size:.59rem}
+
+    /* Restrained architectural geometry */
+    .hero-architecture{position:absolute;right:-2%;top:50%;width:min(43vw,590px);aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none;opacity:.22;mix-blend-mode:multiply}
+    .hero-architecture img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.15)}
+    .hero-copy{z-index:1}
+    .geometry-intro{max-width:760px;color:var(--muted);margin:-8px 0 42px}
+    .geometry-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,42px);align-items:start}
+    .geometry-item{min-width:0;border-top:1px solid var(--rule);padding-top:14px}
+    .geometry-art{position:relative;display:grid;place-items:center;min-height:clamp(210px,25vw,340px);overflow:hidden;background:rgba(255,255,255,.22);isolation:isolate}
+    .geometry-art::before{content:"";position:absolute;inset:12px;border:1px solid rgba(119,119,111,.18);pointer-events:none}
+    .geometry-art img{width:88%;height:88%;max-height:310px;object-fit:contain;display:block;filter:grayscale(1) contrast(1.05);transform:translate3d(var(--px,0px),var(--py,0px),0) scale(1.015);transition:transform .18s ease-out;will-change:transform}
+    .geometry-item:nth-child(2) .geometry-art img{width:94%;height:94%}
+    .geometry-item:nth-child(3) .geometry-art img{width:90%;height:90%}
+    .geometry-index{display:block;margin:18px 0 8px;color:var(--rust);font-size:.61rem;letter-spacing:.15em;text-transform:uppercase}
+    .geometry-item h3{font-size:1.15rem;font-weight:500;letter-spacing:-.025em;margin:0 0 7px}
+    .geometry-item p{font-size:.82rem;line-height:1.65;color:var(--muted);margin:0 0 12px;min-height:3.3em}
+    .geometry-source{font-size:.63rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:5px}
+    .geometry-source:hover{color:var(--rust);border-color:var(--rust)}
+    .geometry-credit{font-size:.68rem;color:var(--muted);margin-top:24px;max-width:900px}
+    @media(max-width:850px){.hero-architecture{right:-8%;width:54vw;opacity:.15}.geometry-grid{grid-template-columns:1fr 1fr}.geometry-item:last-child{grid-column:1/-1}.geometry-item:last-child .geometry-art{min-height:260px}}
+    @media(max-width:580px){.hero-architecture{right:-19%;top:45%;width:78vw;opacity:.11}.geometry-grid{grid-template-columns:1fr;gap:32px}.geometry-item:last-child{grid-column:auto}.geometry-art{min-height:260px}.geometry-item p{min-height:0}}
+    @media(prefers-reduced-motion:reduce){.geometry-art img{transition:none!important;transform:none!important}}
+
     @media(max-width:850px){
       .hero{min-height:680px;align-items:center}
       .hero-copy{padding:78px 0 90px;max-width:650px}
@@ -100,9 +123,10 @@
   <div class="shell">
     <div class="topbar">
       <a class="brand" href="#top">VS — Independent Engineering</a>
-      <nav class="nav" aria-label="Main navigation"><a href="#profile">Profile</a><a href="#domains">Disciplines</a><a href="#work">R&amp;D</a><a href="#contact">Contact</a></nav>
+      <nav class="nav" aria-label="Main navigation"><a href="#profile">Profile</a><a href="#domains">Disciplines</a><a href="#work">R&amp;D</a><a href="#geometry">Geometry</a><a href="#contact">Contact</a></nav>
     </div>
     <header class="hero" id="top">
+      <div class="hero-architecture" aria-hidden="true"><img src="https://commons.wikimedia.org/wiki/Special:Redirect/file/13-cube.svg" alt="" loading="lazy" decoding="async"></div>
       <div class="hero-copy">
         <p class="eyebrow">Independent engineering · Latvia · 2026</p>
         <h1><span>Viktors</span><span>Simonenko</span></h1>
@@ -162,8 +186,46 @@
           </div>
         </div>
       </section>
+
+      <section class="section" id="geometry">
+        <div class="kicker">04 / Geometry</div>
+        <div class="section-content">
+          <h2>Structures beyond ordinary space.</h2>
+          <p class="geometry-intro">Selected mathematical structures and projections. Original vector artwork is preserved; the subtle motion responds to pointer movement where supported.</p>
+          <div class="geometry-grid">
+            <article class="geometry-item">
+              <a class="geometry-art" href="https://commons.wikimedia.org/wiki/File:Order-3_icosahedral_honeycomb_verf.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the icosahedral honeycomb vertex figure source">
+                <img data-parallax="0.55" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Order-3_icosahedral_honeycomb_verf.svg" alt="Vertex figure of the order-3 icosahedral honeycomb" loading="lazy" decoding="async">
+              </a>
+              <span class="geometry-index">01 / Hyperbolic geometry</span>
+              <h3>Icosahedral honeycomb</h3>
+              <p>Vertex figure of the order-3 icosahedral honeycomb in hyperbolic three-space.</p>
+              <a class="geometry-source" href="https://commons.wikimedia.org/wiki/File:Order-3_icosahedral_honeycomb_verf.svg" target="_blank" rel="noopener noreferrer">SVG · Public domain ↗</a>
+            </article>
+            <article class="geometry-item">
+              <a class="geometry-art" href="https://commons.wikimedia.org/wiki/File:13-cube.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the 13-cube Coxeter projection source">
+                <img data-parallax="0.8" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/13-cube.svg" alt="13-cube Coxeter plane vertex and edge graph" loading="lazy" decoding="async">
+              </a>
+              <span class="geometry-index">02 / Coxeter projection</span>
+              <h3>13-cube</h3>
+              <p>Vertex-and-edge graph of the 13-dimensional hypercube projected onto the Coxeter plane.</p>
+              <a class="geometry-source" href="https://commons.wikimedia.org/wiki/File:13-cube.svg" target="_blank" rel="noopener noreferrer">SVG · CC BY-SA 4.0 · Tom Ruen ↗</a>
+            </article>
+            <article class="geometry-item">
+              <a class="geometry-art" href="https://commons.wikimedia.org/wiki/File:600-cell_t01.svg" target="_blank" rel="noopener noreferrer" aria-label="Open the 600-cell Coxeter projection source">
+                <img data-parallax="0.65" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/600-cell_t01.svg" alt="600-cell family polytopes in an A3 Coxeter plane projection" loading="lazy" decoding="async">
+              </a>
+              <span class="geometry-index">03 / Four-dimensional polytopes</span>
+              <h3>600-cell family</h3>
+              <p>Coxeter-plane projection from the 600-cell / 120-cell polytope family.</p>
+              <a class="geometry-source" href="https://commons.wikimedia.org/wiki/File:600-cell_t01.svg" target="_blank" rel="noopener noreferrer">SVG · Public domain ↗</a>
+            </article>
+          </div>
+          <p class="geometry-credit">Sources: Wikimedia Commons. The 13-cube artwork is reproduced under CC BY-SA 4.0; the other two vector files are released to the public domain. Links open the original source and full licensing information.</p>
+        </div>
+      </section>
       <section class="section" id="contact">
-        <div class="kicker">04 / References</div>
+        <div class="kicker">05 / References</div>
         <div class="section-content">
           <h2>Follow the work.</h2>
           <div class="link-row">
@@ -175,11 +237,43 @@
         </div>
       </section>
       <section class="availability">
-        <div class="kicker">05 / Availability</div>
+        <div class="kicker">06 / Availability</div>
         <div><h2>Open to meaningful engineering work.</h2><p>Based in Latvia. Available for remote, hybrid, and B2B engagements involving systems integration, Linux/Edge infrastructure, Industrial IoT, and cyber-physical systems engineering.</p></div>
       </section>
     </main>
     <footer><span>© 2026 Viktors Simonenko</span><span class="footer-note">Systems Integration Engineer · Independent practice</span></footer>
   </div>
+
+  <script>
+    (() => {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+      if (reduceMotion || coarsePointer) return;
+      const items = [...document.querySelectorAll('[data-parallax]')];
+      if (!items.length) return;
+      let pointerX = 0, pointerY = 0, frame = 0;
+      const render = () => {
+        frame = 0;
+        for (const item of items) {
+          const rect = item.getBoundingClientRect();
+          if (rect.bottom < -100 || rect.top > innerHeight + 100) continue;
+          const depth = Number(item.dataset.parallax || 0.5);
+          const centerX = rect.left + rect.width / 2;
+          const centerY = rect.top + rect.height / 2;
+          const px = (pointerX - innerWidth / 2) * depth * 0.018;
+          const py = (pointerY - innerHeight / 2) * depth * 0.018;
+          const scrollY = (centerY - innerHeight / 2) * depth * -0.012;
+          item.style.setProperty('--px', (px).toFixed(2) + 'px');
+          item.style.setProperty('--py', (py + scrollY).toFixed(2) + 'px');
+        }
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
+      window.addEventListener('pointermove', event => { pointerX = event.clientX; pointerY = event.clientY; schedule(); }, {passive:true});
+      window.addEventListener('scroll', schedule, {passive:true});
+      window.addEventListener('resize', schedule, {passive:true});
+      schedule();
+    })();
+  </script>
+
 </body>
 </html>
