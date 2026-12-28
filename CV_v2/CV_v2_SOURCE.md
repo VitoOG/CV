@@ -26,7 +26,7 @@ Independent systems architect and integration engineer working across physical p
 
 Early interest and research in controlled-environment growing systems dates to 2018; practical growing trials followed from 2021. Work includes hydroponics, environmental measurement, nutrient-solution calculations, sensing, controller interfaces and bio-technical integration.
 
-### Independent Systems Architect & Systems Integration Engineer | Independent practice
+### Independent Systems Architecture & Integration | Independent practice
 **April 2020 - Present**
 
 Cross-layer architecture and integration across hardware, firmware, Linux / Edge, networks, APIs, data and operator tools. Define requirements, subsystem boundaries, interface contracts and staged implementation; review source and configurations, implement bounded components, and produce technical specifications, verification evidence and recovery plans.
@@ -59,7 +59,7 @@ Historical controller and service work spans ATmega4809 firmware, environmental 
 
 ### Local-first AI and edge infrastructure
 
-Architecture and staged prototype work across local model inference, model/provider routing, Linux / ARM64 environments, edge-service integration and engineering knowledge workflows. AI is an analytical and advisory layer; it has no direct authority over physical actuators. Neural-model lifecycle contracts and computational-kernel research are separate from a completed training or inference engine.
+Architecture and staged prototype work across local model inference, model/provider routing, Linux / ARM64 environments, edge-service integration and engineering knowledge workflows. The design keeps AI in an analytical and advisory role, separate from deterministic physical actuation. Neural-model lifecycle contracts and computational-kernel research are separate from a completed training or inference engine.
 
 ### Engineering knowledge systems
 
