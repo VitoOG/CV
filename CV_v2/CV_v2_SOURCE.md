@@ -4,7 +4,7 @@
 Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech
 
 Saulkrasti, Latvia | Remote / Hybrid / B2B | viksim1221@gmail.com  
-[Portfolio](https://vitoog.github.io/Landingpage/) | [LinkedIn](https://www.linkedin.com/in/viktors-simonenko/) | [GitHub](https://github.com/VitoOG)
+[LinkedIn](https://www.linkedin.com/in/viktors-simonenko/)
 
 ## Professional profile
 
@@ -59,11 +59,9 @@ Built a browser-based parametric configurator for CEA facilities, combining a pr
 - Implemented 11 product families, reusable component definitions, parametric scene generation, and preliminary area, growing-surface, volume, lighting-load and airflow estimates.
 - Added JSON configuration / engineering-passport, CSV BOM and OBJ / MTL exports. Tests cover 11 product profiles; 14 OBJ component assets were parsed with Trimesh and selected OpenSCAD variants were rendered. Geometry and calculations remain conceptual / preliminary.
 
-### Engineering Knowledge Hub | Public GitHub-backed workspace
+### Engineering Knowledge Hub | Static engineering workspace
 
-Implemented a static public engineering workspace with Explorer, Notebook and Overview views, registered-repository browsing, commit-pinned file previews, source provenance, document outlines, backlinks and workspace search.
-
-Search covers wiki notes, repository names and indexed file paths. The deployment is public and static; it does not provide an authenticated private vault or a full-text index of every source.
+Implemented a static engineering workspace with structured source navigation, version-pinned previews, provenance, document outlines, backlinks and scoped search.
 
 ### Local-first AI and model lifecycle engineering
 
