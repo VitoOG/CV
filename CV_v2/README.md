@@ -3,7 +3,8 @@
 **CV title:** Systems Architect & Integration Engineer  
 **Core discipline:** Systems Architecture & Integration  
 **Technical focus:** Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech  
-**Format:** two-page English CV
+**Format:** two-page English CV  
+**Revision:** 29 December 2026
 
 ## Current files
 
