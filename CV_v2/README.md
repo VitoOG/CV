@@ -4,7 +4,8 @@
 **Core discipline:** Systems Architecture & Integration  
 **Technical focus:** Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech  
 **Format:** two-page English CV  
-**Revision:** 29 December 2026
+**Revision:** 29 December 2026  
+**Build QA:** two-page PDF validation plus rendered page-image artifact.
 
 ## Current files
 
