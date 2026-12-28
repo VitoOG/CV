@@ -27,7 +27,7 @@ Status: revised content baseline. This is a claim-control document, not a comple
 | Apr 2022-May 2023 | Urban-farming facility project participation | NDA-restricted participation in procurement, supply, installation, facility preparation, commissioning activities, operational preparation and maintenance. No project-lead, ownership or measured-outcome claim. |
 | 31 Jul 2026 onward | Founder & Board Member, SIA Golden Greens Crop | Legal-entity registration date, distinct from independent practice beginning in 2020. |
 | 1-31 Aug 2026 | Engineering mentorship, four-week CPS Digital Twin / Web3 programme | Architecture framing, requirements, documentation and initial R&D collaboration. No sole authorship claim. |
-| Oct 2026 onward | Independent security research | Authorized, scope-led vulnerability research. Kong report #4165339 was accepted as Low severity and awarded USD 50 in November 2026. |
+| Oct 2026 onward | Independent security research | Authorized, scope-led vulnerability research, including independently developed synthetic test environments. |
 | Dec 2026 | Bitcoin Core responsible disclosure | Four distinct email threads recorded 1-2 December, one of which included a supplementary update. Do not report five independent findings. Maintainer triage is not established in the accessible record. Not included in the CV because triage/outcome is not established. |
 
 A separate formal work activity beginning in October 2026 was mentioned in earlier source material, but employer, exact role and duties were not captured in the inspected sources. It is omitted rather than guessed.
@@ -57,7 +57,6 @@ Supporting work includes the browser-based CEA spatial configurator, source audi
 | Seed / ML-DL | Implemented Python data/model contracts and validators for split integrity, artifact references, metrics and lifecycle transitions | Neural-network training engine, automatic differentiation, model serving, foundation-model training or autonomous self-improvement |
 | Local inference | Staged/tested local runtime integration on Linux x86_64 and Android ARM64, bounded by recorded device/model tests | Distributed inference, persistent cross-node memory, automatic failover or production inference service |
 | Security labs | Four synthetic labs and 79 synthetic test cases | 79 live vulnerabilities or confirmed target findings |
-| Kong bounty | One accepted Low-severity disclosure, report #4165339, USD 50 reward, Nov 2026 | Higher severity or extrapolation to unrelated research cases |
 | Bitcoin Core | Four responsible-disclosure email threads, triage not established | Five independent confirmed vulnerabilities, accepted findings or bounty |
 | PLC / SCADA | Architecture/design-level exposure | Commissioned PLC/SCADA deployment |
 | Regulatory work | Technical documentation and readiness support within scope | Legal advice, certification or formal conformity assessment |
