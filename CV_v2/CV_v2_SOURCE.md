@@ -12,12 +12,12 @@ Systems architect and integration engineer focused on making physical and digita
 
 ## Core engineering capabilities
 
-- **Systems architecture & integration:** Requirements decomposition, architecture baselines, subsystem boundaries, interface contracts, dependency maps, state/data flows and integration sequencing.
-- **Cyber-physical & embedded systems:** MCU firmware analysis, sensor acquisition, actuator interfaces, serial protocols, measurement constraints, telemetry and calibration requirements.
-- **Control & automation architecture:** Deterministic state models, supervisory services, signal validation, actuator authority, interlocks and failure-state design.
-- **Linux, edge & infrastructure:** Linux service operations, ARM64 environments, network integration, local inference, reproducible builds, diagnostics, backup and recovery.
-- **Data & model lifecycle engineering:** Python services and tooling, structured data, source provenance, dataset integrity, model metadata, evaluation and lifecycle validation.
-- **Security & engineering assurance:** Authorized testing, API authorization analysis, threat boundaries, synthetic test design, evidence capture and responsible disclosure.
+- **Systems architecture & integration**: Requirements decomposition, architecture baselines, subsystem boundaries, interface contracts, dependency maps, state/data flows and integration sequencing.
+- **Cyber-physical & embedded systems**: MCU firmware analysis, sensor acquisition, actuator interfaces, serial protocols, measurement constraints, telemetry and calibration requirements.
+- **Control & automation architecture**: Deterministic state models, supervisory services, signal validation, actuator authority, interlocks and failure-state design.
+- **Linux, edge & infrastructure**: Linux service operations, ARM64 environments, network integration, local inference, reproducible builds, diagnostics, backup and recovery.
+- **Data & model lifecycle engineering**: Python services and tooling, structured data, source provenance, dataset integrity, model metadata, evaluation and lifecycle validation.
+- **Security & engineering assurance**: Authorized testing, API authorization analysis, threat boundaries, synthetic test design, evidence capture and responsible disclosure.
 
 ## Professional practice
 

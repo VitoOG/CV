@@ -88,10 +88,10 @@ def add_inline(paragraph, text, size=8.0, color=INK):
 
 def add_section_heading(doc, text):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(6.0)
-    p.paragraph_format.space_after = Pt(3.0)
+    p.paragraph_format.space_before = Pt(7.0)
+    p.paragraph_format.space_after = Pt(3.8)
     p.paragraph_format.keep_with_next = True
-    set_font(p.add_run(text.upper()), 7.6, True, GREEN)
+    set_font(p.add_run(text.upper()), 8.1, True, GREEN)
     ppr = p._p.get_or_add_pPr()
     borders = OxmlElement("w:pBdr")
     bottom = OxmlElement("w:bottom")
@@ -118,7 +118,7 @@ def add_competency_grid(doc, items):
         shading.set(qn("w:fill"), PALE)
         tcpr.append(shading)
         margins = OxmlElement("w:tcMar")
-        for side, value in (("top", 70), ("start", 110), ("bottom", 70), ("end", 110)):
+        for side, value in (("top", 90), ("start", 125), ("bottom", 90), ("end", 125)):
             node = OxmlElement("w:" + side)
             node.set(qn("w:w"), str(value))
             node.set(qn("w:type"), "dxa")
@@ -126,11 +126,11 @@ def add_competency_grid(doc, items):
         tcpr.append(margins)
         p = cell.paragraphs[0]
         p.paragraph_format.space_after = Pt(1.0)
-        set_font(p.add_run(heading), 8.4, True, INK)
+        set_font(p.add_run(heading), 9.0, True, INK)
         p2 = cell.add_paragraph()
         p2.paragraph_format.space_after = Pt(0)
-        p2.paragraph_format.line_spacing = 0.97
-        add_inline(p2, body, 7.9, MUTED)
+        p2.paragraph_format.line_spacing = 1.0
+        add_inline(p2, body, 8.55, MUTED)
 
 
 def add_experience(doc, heading, dates, body):
@@ -138,25 +138,25 @@ def add_experience(doc, heading, dates, body):
     p.paragraph_format.space_before = Pt(2.2)
     p.paragraph_format.space_after = Pt(0.5)
     p.paragraph_format.keep_with_next = True
-    add_inline(p, heading, 8.55, INK)
+    add_inline(p, heading, 9.1, INK)
     d = p.add_run("   " + dates)
-    set_font(d, 7.55, True, GREEN)
+    set_font(d, 8.2, True, GREEN)
     desc = doc.add_paragraph()
-    desc.paragraph_format.space_after = Pt(1.8)
+    desc.paragraph_format.space_after = Pt(2.4)
     desc.paragraph_format.line_spacing = 1.0
-    add_inline(desc, body, 7.95, MUTED)
+    add_inline(desc, body, 8.65, MUTED)
 
 
 def add_project(doc, heading, body):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(2.8)
-    p.paragraph_format.space_after = Pt(0.4)
+    p.paragraph_format.space_before = Pt(3.5)
+    p.paragraph_format.space_after = Pt(0.8)
     p.paragraph_format.keep_with_next = True
-    add_inline(p, heading, 8.6, INK)
+    add_inline(p, heading, 9.1, INK)
     desc = doc.add_paragraph()
-    desc.paragraph_format.space_after = Pt(2.1)
+    desc.paragraph_format.space_after = Pt(2.7)
     desc.paragraph_format.line_spacing = 1.0
-    add_inline(desc, body, 8.05, MUTED)
+    add_inline(desc, body, 8.7, MUTED)
 
 
 def build():
@@ -174,15 +174,15 @@ def build():
     normal._element.rPr.rFonts.set(qn("w:ascii"), FONT)
     normal._element.rPr.rFonts.set(qn("w:hAnsi"), FONT)
     normal._element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
-    normal.font.size = Pt(8.15)
+    normal.font.size = Pt(8.8)
     normal.font.color.rgb = RGBColor.from_string(INK)
-    normal.paragraph_format.space_after = Pt(1.6)
+    normal.paragraph_format.space_after = Pt(2.0)
     normal.paragraph_format.line_spacing = 1.0
 
     footer = sec.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     footer.paragraph_format.space_before = Pt(0)
-    set_font(footer.add_run("VIKTORS SIMONENKO  /  SYSTEMS ARCHITECT & INTEGRATION ENGINEER"), 6.7, True, MUTED)
+    set_font(footer.add_run("VIKTORS SIMONENKO  /  SYSTEMS ARCHITECT & INTEGRATION ENGINEER"), 7.0, True, MUTED)
     set_font(footer.add_run("     •     "), 6.7, False, GOLD)
     add_field(footer, "PAGE")
 
@@ -194,24 +194,24 @@ def build():
         raise ValueError("CV source must start with '# Name'")
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)
-    set_font(p.add_run(lines[i][2:].strip()), 24, True, INK)
+    set_font(p.add_run(lines[i][2:].strip()), 25.5, True, INK)
     i += 1
     while i < len(lines) and not lines[i].strip():
         i += 1
     if i < len(lines) and lines[i].startswith("**"):
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(1)
-        add_inline(p, lines[i], 10.2, GREEN)
+        add_inline(p, lines[i], 10.8, GREEN)
         i += 1
     if i < len(lines) and lines[i].strip():
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(1.2)
-        add_inline(p, lines[i], 7.7, MUTED)
+        add_inline(p, lines[i], 8.4, MUTED)
         i += 1
     if i < len(lines) and lines[i].strip():
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(3.5)
-        add_inline(p, lines[i], 7.3, MUTED)
+        add_inline(p, lines[i], 8.0, MUTED)
         i += 1
 
     # Parse the canonical Markdown source. The visual break is fixed before the portfolio section.
@@ -281,16 +281,16 @@ def build():
             p = doc.add_paragraph()
             p.paragraph_format.left_indent = Inches(0.13)
             p.paragraph_format.first_line_indent = Inches(-0.1)
-            p.paragraph_format.space_after = Pt(1.2)
-            p.paragraph_format.line_spacing = 0.98
-            set_font(p.add_run("• "), 7.4, True, GREEN)
-            add_inline(p, raw[2:], 7.85, MUTED)
+            p.paragraph_format.space_after = Pt(1.8)
+            p.paragraph_format.line_spacing = 1.0
+            set_font(p.add_run("• "), 8.0, True, GREEN)
+            add_inline(p, raw[2:], 8.6, MUTED)
             continue
         if raw.startswith("**") and raw.endswith("**"):
             p = doc.add_paragraph()
             p.paragraph_format.space_before = Pt(1.8)
             p.paragraph_format.space_after = Pt(0.8)
-            add_inline(p, raw, 7.9, INK)
+            add_inline(p, raw, 8.5, INK)
             continue
         if raw.startswith("[") and "](" in raw:
             p = doc.add_paragraph()
@@ -300,7 +300,7 @@ def build():
         p = doc.add_paragraph()
         p.paragraph_format.space_after = Pt(1.3)
         p.paragraph_format.line_spacing = 1.0
-        add_inline(p, raw, 7.95, MUTED)
+        add_inline(p, raw, 8.6, MUTED)
 
     doc.core_properties.title = "Viktors Simonenko - Systems Architect & Integration Engineer"
     doc.core_properties.subject = "Systems Architecture & Integration | Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech"
