@@ -1,5 +1,7 @@
 name: Deploy GitHub Pages
 
+# Publish the validated PDF and editable DOCX artifacts committed by the CV build workflow.
+
 on:
   push:
     branches:
