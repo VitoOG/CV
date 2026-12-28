@@ -1,96 +1,121 @@
 # Viktors Simonenko
 
-**SYSTEMS ARCHITECT & INTEGRATION ENGINEER**  
-Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech
+**SYSTEMS ARCHITECT & INTEGRATION ENGINEER**
 
-Saulkrasti, Latvia | Remote / Hybrid / B2B | viksim1221@gmail.com  
-[LinkedIn](https://www.linkedin.com/in/viktors-simonenko/)
+Full-Stack Systems Engineering Across Physical and Digital Domains
+
+Cyber-Physical Systems | Embedded & OT | Full-Stack Software | Linux / Edge | Data & AI | CEA / AgTech
+
+Saulkrasti, Latvia | Remote / Hybrid / B2B | viksim1221@gmail.com | [LinkedIn](https://www.linkedin.com/in/viktors-simonenko/)
 
 ## Professional profile
 
-Systems architect and integration engineer focused on making physical and digital subsystems operate as a coherent system. I work across physical processes, electronics, embedded firmware, industrial connectivity, Linux / Edge infrastructure, software and data. Typical outputs include requirements, interface and state definitions, dependency maps, bounded implementations, verification plans and recovery procedures. Applied R&D is anchored in CEA / AgTech, complemented by local intelligence, engineering data and security research.
+End-to-end systems engineer working across physical processes, electronics, embedded firmware, industrial connectivity, Linux and edge infrastructure, application software, data systems and local AI. Connects the full engineering stack: decomposes requirements, defines subsystem boundaries and interfaces, develops and integrates software components, models state and data flows, builds validation tooling, and establishes diagnostics, evidence and recovery paths. Applied depth in CEA / AgTech and cyber-physical biological systems is complemented by full-stack application prototypes, industrial monitoring software, spatial visualization, engineering knowledge systems and authorized security research. The focus is not a single sector or technology, but making heterogeneous physical and digital subsystems operate as one coherent, observable and testable system.
 
 ## Core engineering capabilities
 
-- **Systems architecture & integration**: Requirements decomposition, architecture baselines, subsystem boundaries, interface contracts, dependency maps, state/data flows and integration sequencing.
-- **Cyber-physical & embedded systems**: MCU firmware analysis, sensor acquisition, actuator interfaces, serial protocols, measurement constraints, telemetry and calibration requirements.
-- **Control & automation architecture**: Deterministic state models, supervisory services, signal validation, actuator authority, interlocks and failure-state design.
-- **Linux, edge & infrastructure**: Linux service operations, ARM64 environments, network integration, local inference, reproducible builds, diagnostics, backup and recovery.
-- **Data & model lifecycle engineering**: Python services and tooling, structured data, source provenance, dataset integrity, model metadata, evaluation and lifecycle validation.
-- **Security & engineering assurance**: Authorized testing, API authorization analysis, threat boundaries, synthetic test design, evidence capture and responsible disclosure.
+- **Systems architecture & integration:** Requirements decomposition, system boundaries, interface and data contracts, dependency mapping, state models, integration sequencing and technical baselines.
+- **Full-stack software engineering:** Responsive web interfaces, frontend interaction, REST APIs, backend services, structured storage, schemas, migrations, session handling, automated tests and CI workflows.
+- **Cyber-physical, embedded & OT:** MCU firmware analysis, sensor acquisition, actuator interfaces, serial communications, calibration, telemetry, deterministic state machines, interlocks and failure handling.
+- **Industrial software & automation:** Monitoring/control prototypes, device abstraction, multi-rate loops, event handling, simulation, alarms, scenarios, audit trails, REST and WebSocket integration.
+- **Linux, edge & networking:** x86_64 and ARM64 Linux, Android / Termux, Raspberry Pi, SSH administration, Tailscale overlay networking, local runtimes, resource diagnostics and recovery.
+- **Data, AI & model lifecycle:** Python data tooling, provenance, dataset integrity, model/evaluation contracts, held-out testing, lifecycle gates, local inference and explicit AI authority boundaries.
+- **Security & engineering assurance:** Authorized source-level analysis, threat and trust-boundary modelling, API authorization assessment, synthetic test design, reproducible evidence and technical review.
+- **CEA / AgTech / CPBS:** Controlled-environment growing, hydroponics, nutrient and water systems, environmental measurement, equipment integration and coupled biological/technical process modelling.
 
-## Professional practice
+## Professional experience & applied R&D
 
-### Independent Systems Architecture & Integration | Independent practice
-**April 2020 - Present**
-Independent, project-based architecture and integration work across hardware, firmware, Linux / Edge, networks, APIs, data and operator workflows. Define subsystem boundaries and interfaces; review source and configurations, implement bounded components, and produce technical specifications, verification evidence and recovery plans.
+### Independent Systems Architect & Integration Engineer | Independent practice | Apr 2020 - Present
 
-### Founder & Board Member | SIA Golden Greens Crop, Latvia
-**31 July 2026 - Present**
-Founded and registered a Latvian engineering R&D company focused on cyber-physical systems and applied CEA / AgTech. Sets technical direction, requirements and development concepts for sensing, embedded interfaces, edge services and biological-process integration.
+- Lead independent, project-based engineering across hardware, firmware, OT, Linux / Edge, networks, application software, data and AI-assisted workflows.
+- Translate ambiguous requirements and inherited source material into system models, interface contracts, bounded implementations, verification plans, engineering records and recovery procedures.
 
-## Applied R&D & selected engagements
+### Founder & Board Member | SIA Golden Greens Crop, Latvia | 31 Jul 2026 - Present
 
-### CEA / AgTech Research & Development | Parallel applied R&D stream
-**2018 - Present**
-Independent research began in 2018; practical growing trials followed from 2021. Work includes hydroponic systems, environmental measurement, nutrient-solution formulation and calculations, sensor integration, control architecture and biological / technical process modelling.
+- Established an engineering R&D company focused on cyber-physical systems and applied CEA / AgTech; define technical direction and develop cross-disciplinary system concepts and engineering work.
 
-### Commercial Urban-Farming Facility | Engineering deployment & operations participation, NDA
-**April 2022 - May 2023**
-Contributed to procurement and supply coordination, physical equipment installation, facility setup, commissioning activities, operational preparation and maintenance. Client and facility details remain confidential.
+### CEA / AgTech Research & Development | Parallel applied R&D stream | 2018 - Present
 
-### CPS Digital Twin / Web3 Programme | Engineering mentor
-**August 2026**
-Four-week programme supporting an engineering intern through systems framing, requirements definition, technical documentation and introductory Digital Twin / Web3 R&D collaboration.
+- Independent research since 2018; practical growing trials since 2021 across hydroponics, environmental measurement, nutrient management, equipment integration and biological / technical process modelling.
+
+### Commercial Controlled-Environment Facility Engagement | Confidential client engagement | Apr 2022 - May 2023
+
+- Contributed to procurement and supply coordination, physical equipment installation, facility setup, commissioning activities, operational preparation and maintenance. Client and facility details withheld.
+
+### Engineering Mentor | Four-week CPS / Digital Twin programme | Aug 2026
+
+- Supported an engineering intern with system framing, requirements definition, technical documentation and introductory Digital Twin / Web3 R&D collaboration.
+
+## Earlier background, education & languages
+
+- **Earlier employment:** Restaurant Orients / Rosinter Restaurants (2016 - 2017); Inter Cars Latvija, Inventory / Merchandise Specialist (2017 - 2018); Evolution (Aug 2018 - Aug 2019); Webhelp (Aug 2019 - Aug 2020).
+- **Industrial exposure:** Equipment, workshop and field workflows, procurement, equipment lifecycle and maintenance in a family-business environment (since 2013).
+- **Education:** Rīgas Itas Kozakēvičas Poļu vidusskola, Riga, Latvia (2003 - 2016).
+- **Languages:** Russian - native; Latvian - B1 (self-assessed); English - technical reading and written communication, spoken proficiency developing; Polish - basic.
 
 ## Selected engineering work
 
-### CEA measurement & dosing | Source audit and integration baseline
+### Full-Stack Web & Application Engineering
 
-Performed a source-level review of historical microcontroller firmware, sensor-acquisition and telemetry components, nutrient / EC calculation modules, tests and hardware assumptions for a CEA measurement subsystem with four planned dosing channels.
+- Built and maintained multilingual web experiences and service catalogues using semantic HTML, CSS and JavaScript, structured JSON content, localized routes, SEO metadata, sitemap / hreflang / structured-data generation, Python validation tools and GitHub Actions checks.
+- Developed full-stack application prototypes combining responsive browser interfaces, FastAPI services, REST / OpenAPI contracts, SQLAlchemy persistence, SQLite and PostgreSQL-compatible data layers, Alembic migrations, session-scoped private records and idempotent state transitions.
 
-- Traced sensor and actuator interfaces, calibration paths, unit contracts and failure handling; identified firmware pin/timing conflicts, inconsistent mass-versus-volume semantics and EC scaling defects.
-- Produced a controlled integration baseline covering subsystem boundaries, measurement and calibration requirements, risk controls, pump interlocks and staged verification gates. Automatic dosing remained outside the verified implementation.
+*Maturity: Working code and bounded prototypes; not represented as commercially launched or production-operated products. Payment, wallet and blockchain functions in one prototype were not implemented.*
 
-### CEA spatial product configurator | WebGL MVP 0.1
+### Cyber-Physical Systems, Embedded Measurement & Control
 
-Built a browser-based parametric configurator for CEA facilities, combining a product-family catalogue, interactive 3D scenes and preliminary engineering indicators.
+- Performed targeted source-level reviews of historical MCU firmware, sensor acquisition, telemetry and nutrient-calculation components. Traced interfaces, timing, calibration paths, unit semantics and failure handling; identified pin / timing conflicts and calculation-scaling defects.
+- Produced a controlled integration baseline and an isolated Python reference-math module with unit tests for mass-balance and ionic calculations. Defined measurement, calibration, interlock, safe-state and staged verification requirements.
 
-- Implemented 11 product families, reusable component definitions, parametric scene generation, and preliminary area, growing-surface, volume, lighting-load and airflow estimates.
-- Added JSON configuration / engineering-passport, CSV BOM and OBJ / MTL exports. Tests cover 11 product profiles; 14 OBJ component assets were parsed with Trimesh and selected OpenSCAD variants were rendered. Geometry and calculations remain conceptual / preliminary.
+*Maturity: Source audit and reference implementation. The current measurement / dosing baseline does not establish a commissioned hardware system; automatic dosing remains not enabled / not verified.*
 
-### Engineering Knowledge Hub | Static engineering workspace
+### Industrial Monitoring, Control & Event-Driven Software
 
-Implemented a static engineering workspace with structured source navigation, version-pinned previews, provenance, document outlines, backlinks and scoped search.
+- Developed prototype software structures for sensor processing, state machines, multi-rate control loops, device abstraction, scenario execution, anomaly alerts, audit logging and simulated equipment, with REST APIs, WebSocket telemetry and a browser control interface.
+- Built a separate Python event-runtime slice with bounded queueing, an in-memory event store, idempotent event ingestion and simulated telemetry; separated runtime state, event persistence and command authority.
 
-### Local-first AI and model lifecycle engineering
+*Maturity: Prototype / partial implementation. Live PLC or field-device integration, persistent event storage, operational safety behavior and production deployment are not claimed.*
 
-Staged and exercised local model-runtime integrations across Linux / x86_64 and Android / ARM64, with explicit provider selection, node roles, resource constraints and local / remote routing boundaries.
+### CEA / AgTech Systems & Spatial Configuration
 
-Implemented Python model and dataset contracts with validators for split integrity, artifact-digest formats, finite evaluation metrics and auditable review, promotion and rollback transitions. AI remains analytical and advisory, separate from deterministic physical actuation.
+- Applied system engineering to controlled-environment growing, hydroponics, environmental measurement, nutrient / water processes, equipment integration and biological-process modelling.
+- Built a browser-based WebGL configurator with structured product data, parameter-driven 3D scenes, preliminary engineering indicators and JSON / CSV / OBJ / MTL exports. Added catalogue and calculation validation and inspected geometry assets with Python tooling.
 
-### Authorized security research | Vulnerability analysis
+*Maturity: The configurator supports visual communication and preliminary concept work; calculations, BOM and geometry are not approved engineering design or fabrication / procurement releases.*
 
-Developed four synthetic research labs with 79 test cases covering API authorization, asynchronous task / artifact ownership and transaction-authentication models.
+### Local AI, Data Contracts & Model Lifecycle Engineering
 
-Synthetic test cases are research fixtures, not vulnerabilities in live targets.
+- Implemented Python contracts for dataset, model and evaluation metadata. Validators check required and disjoint train / validation / test splits, SHA-256 artifact identity, held-out test evaluation, finite metrics and lifecycle evidence for review, promotion and rollback.
+- Staged and exercised local model runtimes on Linux x86_64 and Android ARM64. Defined explicit provider and resource boundaries and maintained separation between AI-assisted analysis and deterministic physical control.
+
+*Maturity: Model and data-governance primitives plus local runtime experiments; no completed neural-network training engine, autonomous self-improvement system or distributed inference platform is claimed.*
+
+### Linux / Edge & Multi-Node Systems Integration
+
+- Configured and operated a heterogeneous three-node engineering environment spanning an x86_64 Arch Linux workstation, an ARM64 Alpine Linux infrastructure node and an Android / Termux mobile edge device.
+- Verified SSH administration across the nodes over a Tailscale overlay network; assigned complementary compute, infrastructure and mobile-edge roles and inspected service state, network interfaces, memory, swap and storage constraints.
+
+*Maturity: Functioning engineering lab and remote administration; not a high-availability cluster or production distributed-computing service.*
+
+### Engineering Knowledge Systems & Technical Automation
+
+- Implemented a static engineering knowledge workspace with source catalogues, commit-pinned snapshots, repository / file navigation, provenance records, scoped search, document outlines, backlinks and automated catalog / workspace validation.
+- Developed structured engineering methods, data schemas, evidence records and bounded Python CLI tooling for source review and candidate triage, with test and CI workflows where implemented.
+
+*Maturity: Static and local workflow tools; authenticated private-repository access, complete full-text indexing and autonomous execution are not claimed.*
+
+### Security Research & Technical Assurance
+
+- Designed and built four synthetic research environments with 79 test cases covering authorization, resource ownership, asynchronous state and transaction-integrity models.
+- Applied scope-led source review, threat-boundary analysis, falsifiable hypotheses, controlled test design, reproducible evidence capture and technical impact assessment.
+
+*Maturity: Synthetic fixtures and authorized research methods; test cases are not represented as confirmed vulnerabilities in live systems.*
 
 ## Technical environment
 
-- **Languages & scripting:** Python, C / C++, Bash, JavaScript, SQL; Rust in native R&D.
-- **Embedded & integration:** Arduino / ATmega, sensor acquisition, UART / serial, PWM, HTTP / REST, WebSocket / Socket.IO, JSON and CSV.
-- **Linux, edge & data:** Arch / Alpine Linux, Android / Termux, ARM64 / Raspberry Pi, systemd, SQLite / FTS5, PostgreSQL, Git and GitHub Actions.
-- **Design & verification tools:** WebGL, Node.js, OpenSCAD, Trimesh; source review, requirements and interface modelling, test design, calibration planning, fault isolation and evidence capture.
-
-## Earlier industrial background & employment
-
-**B & K LV | Industrial exposure since 2013**  
-Early exposure to a family-business environment in lifting / handling equipment, workshop and field workflows, procurement, equipment lifecycle and maintenance. This was not a formal engineering appointment.
-
-**Earlier employment:** Restaurant Orients / Rosinter Restaurants (2016-2017); Inter Cars Latvija, Inventory / Merchandise Specialist (2017-2018); Evolution (August 2018-August 2019); Webhelp (August 2019-August 2020).
-
-## Education & languages
-
-**Rīgas Itas Kozakēvičas Poļu vidusskola**, Riga, Latvia (2003-2016).
-
-Russian - native | Latvian - B1 (self-assessed) | English - technical reading and written communication; spoken proficiency developing | Polish - basic.
+- **Languages:** Python, JavaScript, TypeScript, C / C++, Go, Bash, SQL.
+- **Application development:** FastAPI, Flask, NestJS, Node.js, React, HTML / CSS, REST, OpenAPI, WebSocket / Socket.IO, SQLAlchemy, Alembic.
+- **Data & AI:** SQLite, PostgreSQL, JSON / JSON Schema, pandas / NumPy / SciPy; Ollama and llama.cpp local runtime integration; dataset / model provenance and evaluation contracts.
+- **Embedded & OT:** Arduino / ATmega, GPIO / PWM, UART / serial, sensor acquisition, CAN, Modbus, MQTT, OPC UA / open62541.
+- **Systems & delivery:** Arch Linux, Alpine Linux, Android / Termux, x86_64 / ARM64, Raspberry Pi, SSH, Tailscale, Docker Compose, Git, GitHub Actions, Python unittest / pytest.
+- **Visualization & engineering tools:** WebGL, 3D scene generation, FreeCAD, OpenSCAD, KiCad, Trimesh; engineering source review, requirements, calibration and verification documentation.

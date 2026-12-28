@@ -7,18 +7,17 @@ from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 BASE = Path(__file__).resolve().parent
 SOURCE = BASE / "CV_v2_SOURCE.md"
 OUTPUT = BASE / "Viktors_Simonenko_Senior_Systems_Architect.docx"
-GREEN, GOLD, INK, MUTED, PALE, RULE = "44891A", "FFD700", "202522", "59625B", "F3F5F0", "D9DED6"
-FONT = "Noto Sans"
+GREEN, GOLD, DARK, MID, MUTED, LIGHT = "2D684B", "B38B35", "17231D", "46534B", "647168", "D7E3DA"
+FONT = "Carlito"
 
 
-def set_font(run, size=8.0, bold=False, color=INK):
+def set_font(run, size=8.5, bold=False, italic=False, color=MID):
     run.font.name = FONT
     rpr = run._element.get_or_add_rPr()
     rfonts = rpr.rFonts
@@ -27,6 +26,7 @@ def set_font(run, size=8.0, bold=False, color=INK):
     rfonts.set(qn("w:eastAsia"), FONT)
     run.font.size = Pt(size)
     run.bold = bold
+    run.italic = italic
     run.font.color.rgb = RGBColor.from_string(color)
     return run
 
@@ -37,23 +37,35 @@ def add_field(paragraph, code):
     paragraph._p.append(fld)
 
 
-def add_hyperlink(paragraph, label, url, size=7.6):
-    rid = paragraph.part.relate_to(
+def add_rule(paragraph, color=LIGHT, size="5", space="1"):
+    ppr = paragraph._p.get_or_add_pPr()
+    borders = OxmlElement("w:pBdr")
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), size)
+    bottom.set(qn("w:space"), space)
+    bottom.set(qn("w:color"), color)
+    borders.append(bottom)
+    ppr.append(borders)
+
+
+def add_link(paragraph, label, url, size=8.2):
+    rel = paragraph.part.relate_to(
         url,
         "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
         is_external=True,
     )
-    link = OxmlElement("w:hyperlink")
-    link.set(qn("r:id"), rid)
+    hyperlink = OxmlElement("w:hyperlink")
+    hyperlink.set(qn("r:id"), rel)
     run = OxmlElement("w:r")
     props = OxmlElement("w:rPr")
     fonts = OxmlElement("w:rFonts")
     fonts.set(qn("w:ascii"), FONT)
     fonts.set(qn("w:hAnsi"), FONT)
     props.append(fonts)
-    colour = OxmlElement("w:color")
-    colour.set(qn("w:val"), GREEN)
-    props.append(colour)
+    color = OxmlElement("w:color")
+    color.set(qn("w:val"), GREEN)
+    props.append(color)
     underline = OxmlElement("w:u")
     underline.set(qn("w:val"), "single")
     props.append(underline)
@@ -64,248 +76,243 @@ def add_hyperlink(paragraph, label, url, size=7.6):
     t = OxmlElement("w:t")
     t.text = label
     run.append(t)
-    link.append(run)
-    paragraph._p.append(link)
+    hyperlink.append(run)
+    paragraph._p.append(hyperlink)
 
 
-def add_inline(paragraph, text, size=8.0, color=INK):
-    # Supports **bold** and [label](https://url) without a Markdown dependency.
+def add_inline(paragraph, text, size=8.5, color=MID):
     pattern = re.compile(r"(\*\*.*?\*\*|\[[^\]]+\]\(https?://[^)]+\))")
     pos = 0
     for match in pattern.finditer(text):
         if match.start() > pos:
-            set_font(paragraph.add_run(text[pos:match.start()]), size, False, color)
+            set_font(paragraph.add_run(text[pos:match.start()]), size, color=color)
         token = match.group(0)
         if token.startswith("**"):
-            set_font(paragraph.add_run(token[2:-2]), size, True, color)
+            set_font(paragraph.add_run(token[2:-2]), size, bold=True, color=DARK)
         else:
-            label, url = re.match(r"\[([^\]]+)\]\((https?://[^)]+)\)", token).groups()
-            add_hyperlink(paragraph, label, url, size)
+            found = re.fullmatch(r"\[([^\]]+)\]\((https?://[^)]+)\)", token)
+            add_link(paragraph, found.group(1), found.group(2), size)
         pos = match.end()
     if pos < len(text):
-        set_font(paragraph.add_run(text[pos:]), size, False, color)
+        set_font(paragraph.add_run(text[pos:]), size, color=color)
 
 
-def add_section_heading(doc, text):
+def add_section(doc, title):
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(7.0)
-    p.paragraph_format.space_after = Pt(3.8)
+    p.paragraph_format.space_before = Pt(7.5)
+    p.paragraph_format.space_after = Pt(3.0)
     p.paragraph_format.keep_with_next = True
-    set_font(p.add_run(text.upper()), 8.1, True, GREEN)
-    ppr = p._p.get_or_add_pPr()
-    borders = OxmlElement("w:pBdr")
-    bottom = OxmlElement("w:bottom")
-    bottom.set(qn("w:val"), "single")
-    bottom.set(qn("w:sz"), "5")
-    bottom.set(qn("w:space"), "2")
-    bottom.set(qn("w:color"), RULE)
-    borders.append(bottom)
-    ppr.append(borders)
+    set_font(p.add_run(title.upper()), 10.4, bold=True, color=GREEN)
+    add_rule(p)
 
 
-def add_competency_grid(doc, items):
-    table = doc.add_table(rows=3, cols=2)
-    table.alignment = WD_TABLE_ALIGNMENT.CENTER
-    table.autofit = False
-    for col in table.columns:
-        col.width = Inches(3.47)
-    for i, (heading, body) in enumerate(items):
-        cell = table.cell(i // 2, i % 2)
-        cell.width = Inches(3.47)
-        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
-        tcpr = cell._tc.get_or_add_tcPr()
-        shading = OxmlElement("w:shd")
-        shading.set(qn("w:fill"), PALE)
-        tcpr.append(shading)
-        margins = OxmlElement("w:tcMar")
-        for side, value in (("top", 90), ("start", 125), ("bottom", 90), ("end", 125)):
-            node = OxmlElement("w:" + side)
-            node.set(qn("w:w"), str(value))
-            node.set(qn("w:type"), "dxa")
-            margins.append(node)
-        tcpr.append(margins)
-        p = cell.paragraphs[0]
-        p.paragraph_format.space_after = Pt(1.0)
-        set_font(p.add_run(heading), 9.0, True, INK)
-        p2 = cell.add_paragraph()
-        p2.paragraph_format.space_after = Pt(0)
-        p2.paragraph_format.line_spacing = 1.0
-        add_inline(p2, body, 8.55, MUTED)
-
-
-def add_experience(doc, heading, dates, body):
+def add_capability(doc, line):
+    match = re.match(r"- \*\*(.+?):\*\*\s*(.+)", line)
+    if not match:
+        raise ValueError(f"Invalid capability line: {line}")
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(2.2)
+    p.paragraph_format.left_indent = Inches(0.02)
+    p.paragraph_format.space_after = Pt(2.2)
+    p.paragraph_format.line_spacing = 1.0
+    set_font(p.add_run(match.group(1) + ": "), 8.75, bold=True, color=DARK)
+    set_font(p.add_run(match.group(2)), 8.7, color=MID)
+    p._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
+
+
+def add_role(doc, heading, bullets):
+    parts = [x.strip() for x in heading.split(" | ")]
+    if len(parts) < 3:
+        raise ValueError(f"Experience heading must contain title | organization | dates: {heading}")
+    title, org, dates = parts[0], " | ".join(parts[1:-1]), parts[-1]
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(3.2)
+    p.paragraph_format.space_after = Pt(0.2)
+    p.paragraph_format.keep_with_next = True
+    set_font(p.add_run(title), 9.25, bold=True, color=DARK)
+    set_font(p.add_run(" | " + org), 9.0, color=MID)
+    set_font(p.add_run("  " + dates), 8.2, bold=True, color=GREEN)
+    for bullet in bullets:
+        pb = doc.add_paragraph()
+        pb.paragraph_format.left_indent = Inches(0.16)
+        pb.paragraph_format.first_line_indent = Inches(-0.12)
+        pb.paragraph_format.space_after = Pt(1.0)
+        pb.paragraph_format.line_spacing = 1.0
+        set_font(pb.add_run("• "), 8.3, bold=True, color=GOLD)
+        add_inline(pb, bullet, 8.35, MID)
+        pb._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
+
+
+def add_case(doc, title, bullets, maturity):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(4.0)
     p.paragraph_format.space_after = Pt(0.5)
     p.paragraph_format.keep_with_next = True
-    add_inline(p, heading, 9.1, INK)
-    d = p.add_run("   " + dates)
-    set_font(d, 8.2, True, GREEN)
-    desc = doc.add_paragraph()
-    desc.paragraph_format.space_after = Pt(2.4)
-    desc.paragraph_format.line_spacing = 1.0
-    add_inline(desc, body, 8.65, MUTED)
+    set_font(p.add_run(title), 9.35, bold=True, color=DARK)
+    for bullet in bullets:
+        pb = doc.add_paragraph()
+        pb.paragraph_format.left_indent = Inches(0.16)
+        pb.paragraph_format.first_line_indent = Inches(-0.12)
+        pb.paragraph_format.space_after = Pt(1.0)
+        pb.paragraph_format.line_spacing = 1.0
+        set_font(pb.add_run("• "), 8.2, bold=True, color=GOLD)
+        set_font(pb.add_run(bullet), 8.25, color=MID)
+        pb._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
+    pn = doc.add_paragraph()
+    pn.paragraph_format.left_indent = Inches(0.16)
+    pn.paragraph_format.space_after = Pt(1.0)
+    pn.paragraph_format.line_spacing = 1.0
+    set_font(pn.add_run("Maturity: "), 7.8, bold=True, color=MUTED)
+    set_font(pn.add_run(maturity), 7.8, italic=True, color=MUTED)
+    pn._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
 
 
-def add_project(doc, heading, body):
-    p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(3.5)
-    p.paragraph_format.space_after = Pt(0.8)
-    p.paragraph_format.keep_with_next = True
-    add_inline(p, heading, 9.1, INK)
-    desc = doc.add_paragraph()
-    desc.paragraph_format.space_after = Pt(2.7)
-    desc.paragraph_format.line_spacing = 1.0
-    add_inline(desc, body, 8.7, MUTED)
+def parse_sections(lines):
+    sections, current, body = {}, None, []
+    for line in lines:
+        if line.startswith("## "):
+            if current:
+                sections[current] = body
+            current, body = line[3:].strip(), []
+        elif current:
+            body.append(line.rstrip())
+    if current:
+        sections[current] = body
+    return sections
+
+
+def nonempty(lines):
+    return [line.strip() for line in lines if line.strip()]
+
+
+def groups_by_heading(lines):
+    result, heading, body = [], None, []
+    for raw in lines:
+        line = raw.strip()
+        if line.startswith("### "):
+            if heading is not None:
+                result.append((heading, body))
+            heading, body = line[4:].strip(), []
+        elif heading is not None and line:
+            body.append(line)
+    if heading is not None:
+        result.append((heading, body))
+    return result
 
 
 def build():
     if not SOURCE.is_file():
         raise FileNotFoundError(f"Missing CV source: {SOURCE}")
     lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    if not lines or not lines[0].startswith("# "):
+        raise ValueError("CV source must start with '# Name'")
+    name = lines[0][2:].strip()
+    header_lines = nonempty(lines[1:])
+    if len(header_lines) < 4:
+        raise ValueError("CV source header requires role, descriptor, domains and contact")
+    role, strapline, domains, contact = header_lines[:4]
+    if role.startswith("**") and role.endswith("**"):
+        role = role[2:-2]
+    sections = parse_sections(lines)
+    required = [
+        "Professional profile",
+        "Core engineering capabilities",
+        "Professional experience & applied R&D",
+        "Earlier background, education & languages",
+        "Selected engineering work",
+        "Technical environment",
+    ]
+    missing = [x for x in required if x not in sections]
+    if missing:
+        raise ValueError(f"Missing CV sections: {missing}")
+
     doc = Document()
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Inches(8.27), Inches(11.69)
-    sec.top_margin, sec.bottom_margin = Inches(0.42), Inches(0.42)
-    sec.left_margin, sec.right_margin = Inches(0.58), Inches(0.58)
-    sec.header_distance, sec.footer_distance = Inches(0.2), Inches(0.2)
+    sec.top_margin, sec.bottom_margin = Inches(0.52), Inches(0.48)
+    sec.left_margin, sec.right_margin = Inches(0.62), Inches(0.62)
+    sec.header_distance, sec.footer_distance = Inches(0.22), Inches(0.22)
     normal = doc.styles["Normal"]
     normal.font.name = FONT
     normal._element.rPr.rFonts.set(qn("w:ascii"), FONT)
     normal._element.rPr.rFonts.set(qn("w:hAnsi"), FONT)
     normal._element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
-    normal.font.size = Pt(8.8)
-    normal.font.color.rgb = RGBColor.from_string(INK)
+    normal.font.size = Pt(9.0)
+    normal.font.color.rgb = RGBColor.from_string(DARK)
     normal.paragraph_format.space_after = Pt(2.0)
-    normal.paragraph_format.line_spacing = 1.0
+    normal.paragraph_format.line_spacing = 1.04
 
     footer = sec.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     footer.paragraph_format.space_before = Pt(0)
-    set_font(footer.add_run("VIKTORS SIMONENKO  /  SYSTEMS ARCHITECT & INTEGRATION ENGINEER"), 7.0, True, MUTED)
-    set_font(footer.add_run("     •     "), 6.7, False, GOLD)
+    set_font(footer.add_run("Viktors Simonenko  |  Systems Architect & Integration Engineer  |  "), 7.0, color=MUTED)
     add_field(footer, "PAGE")
 
-    # Header block.
-    i = 0
-    while i < len(lines) and not lines[i].strip():
-        i += 1
-    if i >= len(lines) or not lines[i].startswith("# "):
-        raise ValueError("CV source must start with '# Name'")
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(0)
-    set_font(p.add_run(lines[i][2:].strip()), 25.5, True, INK)
-    i += 1
-    while i < len(lines) and not lines[i].strip():
-        i += 1
-    if i < len(lines) and lines[i].startswith("**"):
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(1)
-        add_inline(p, lines[i], 10.8, GREEN)
-        i += 1
-    if i < len(lines) and lines[i].strip():
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(1.2)
-        add_inline(p, lines[i], 8.4, MUTED)
-        i += 1
-    if i < len(lines) and lines[i].strip():
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(3.5)
-        add_inline(p, lines[i], 8.0, MUTED)
-        i += 1
+    set_font(p.add_run(name.upper()), 24, bold=True, color=DARK)
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(1.2)
+    set_font(p.add_run(role), 11.8, bold=True, color=GREEN)
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(3.0)
+    set_font(p.add_run(strapline), 10.0, bold=True, color=MID)
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(4.0)
+    set_font(p.add_run(domains), 8.6, color=MUTED)
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(6.0)
+    add_inline(p, contact, 8.4, MUTED)
+    add_rule(p, color=GOLD, size="14", space="3")
 
-    # Parse the canonical Markdown source. The visual break is fixed before the portfolio section.
-    current_heading = None
-    competencies = []
-    while i < len(lines):
-        raw = lines[i].strip()
-        i += 1
-        if not raw:
-            continue
-        if raw == "## Selected engineering work":
-            if competencies:
-                add_competency_grid(doc, competencies)
-                competencies = []
-            doc.add_page_break()
-            current_heading = raw[3:]
-            add_section_heading(doc, current_heading)
-            continue
-        if raw.startswith("## "):
-            if competencies:
-                add_competency_grid(doc, competencies)
-                competencies = []
-            current_heading = raw[3:]
-            add_section_heading(doc, current_heading)
-            continue
-        if current_heading == "Core engineering capabilities" and raw.startswith("- "):
-            match = re.match(r"- \*\*(.*?)\*\*:\s*(.*)", raw)
-            if match:
-                competencies.append(match.groups())
-                continue
-        if raw.startswith("### "):
-            if current_heading in {"Professional practice", "Applied R&D & selected engagements"}:
-                heading = raw[4:]
-                j = i
-                while j < len(lines) and not lines[j].strip():
-                    j += 1
-                dates = lines[j].strip().strip("**") if j < len(lines) else ""
-                i = min(j + 1, len(lines))
-                body = ""
-                while i < len(lines):
-                    candidate = lines[i].strip()
-                    if not candidate:
-                        i += 1
-                        continue
-                    if candidate.startswith("### ") or candidate.startswith("## "):
-                        break
-                    body = candidate
-                    i += 1
-                    break
-                add_experience(doc, heading, dates, body)
-                continue
-            heading = raw[4:]
-            j = i
-            while j < len(lines) and not lines[j].strip():
-                j += 1
-            body = lines[j].strip() if j < len(lines) else ""
-            if body and not body.startswith("**") and not body.startswith("- ") and not body.startswith("##"):
-                add_project(doc, heading, body)
-                i = j + 1
-            else:
-                p = doc.add_paragraph()
-                p.paragraph_format.space_before = Pt(2)
-                p.paragraph_format.space_after = Pt(0)
-                add_inline(p, heading, 8.1, INK)
-            continue
-        if raw.startswith("- "):
+    add_section(doc, "Professional profile")
+    profile = " ".join(nonempty(sections["Professional profile"]))
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(3.0)
+    p.paragraph_format.line_spacing = 1.03
+    set_font(p.add_run(profile), 8.9, color=MID)
+    p._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
+
+    add_section(doc, "Core engineering capabilities")
+    for line in nonempty(sections["Core engineering capabilities"]):
+        add_capability(doc, line)
+
+    add_section(doc, "Professional experience & applied R&D")
+    for heading, body in groups_by_heading(sections["Professional experience & applied R&D"]):
+        add_role(doc, heading, [x[2:] for x in body if x.startswith("- ")])
+
+    add_section(doc, "Earlier background, education & languages")
+    for line in nonempty(sections["Earlier background, education & languages"]):
+        if line.startswith("- "):
             p = doc.add_paragraph()
-            p.paragraph_format.left_indent = Inches(0.13)
-            p.paragraph_format.first_line_indent = Inches(-0.1)
-            p.paragraph_format.space_after = Pt(1.8)
+            p.paragraph_format.space_after = Pt(1.2)
             p.paragraph_format.line_spacing = 1.0
-            set_font(p.add_run("• "), 8.0, True, GREEN)
-            add_inline(p, raw[2:], 8.6, MUTED)
-            continue
-        if raw.startswith("**") and raw.endswith("**"):
+            add_inline(p, line[2:], 8.05, MID)
+
+    doc.add_page_break()
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(0)
+    set_font(p.add_run(name.upper()), 15, bold=True, color=DARK)
+    add_section(doc, "Selected engineering work")
+    for heading, body in groups_by_heading(sections["Selected engineering work"]):
+        bullets = [x[2:] for x in body if x.startswith("- ")]
+        maturity_lines = [x for x in body if x.startswith("*Maturity:")]
+        if len(maturity_lines) != 1:
+            raise ValueError(f"Expected one maturity statement in case: {heading}")
+        maturity = maturity_lines[0].removeprefix("*Maturity:").removesuffix("*").strip()
+        add_case(doc, heading, bullets, maturity)
+
+    add_section(doc, "Technical environment")
+    for line in nonempty(sections["Technical environment"]):
+        if line.startswith("- "):
             p = doc.add_paragraph()
-            p.paragraph_format.space_before = Pt(1.8)
-            p.paragraph_format.space_after = Pt(0.8)
-            add_inline(p, raw, 8.5, INK)
-            continue
-        if raw.startswith("[") and "](" in raw:
-            p = doc.add_paragraph()
-            p.paragraph_format.space_after = Pt(1.1)
-            add_inline(p, raw, 7.5, MUTED)
-            continue
-        p = doc.add_paragraph()
-        p.paragraph_format.space_after = Pt(1.3)
-        p.paragraph_format.line_spacing = 1.0
-        add_inline(p, raw, 8.6, MUTED)
+            p.paragraph_format.space_after = Pt(1.3)
+            p.paragraph_format.line_spacing = 1.0
+            add_inline(p, line[2:], 8.1, MID)
 
     doc.core_properties.title = "Viktors Simonenko - Systems Architect & Integration Engineer"
-    doc.core_properties.subject = "Systems Architecture & Integration | Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech"
+    doc.core_properties.subject = "Full-stack systems engineering | Cyber-Physical Systems | Embedded & OT | Software & Data | Linux / Edge | CEA / AgTech"
     doc.core_properties.author = "Viktors Simonenko"
-    doc.core_properties.keywords = "Systems Architecture, Systems Integration, CPS, Embedded, Edge, Industrial IoT, CEA, AgTech, Local AI, Security Research"
+    doc.core_properties.keywords = "Systems Architecture, Systems Integration, Full-Stack Engineering, CPS, Embedded, OT, Linux, Edge, Software, Data, AI, CEA, AgTech"
     doc.save(OUTPUT)
     print(f"Created {OUTPUT}")
 

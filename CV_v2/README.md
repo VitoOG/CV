@@ -1,35 +1,36 @@
-# CV v2.1 | Viktors Simonenko
+# CV v2.2 | Viktors Simonenko
 
 **CV title:** Systems Architect & Integration Engineer  
 **Core discipline:** Systems Architecture & Integration  
-**Technical focus:** Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech  
+**Positioning descriptor:** Full-Stack Systems Engineering Across Physical and Digital Domains  
+**Technical focus:** Cyber-Physical Systems | Full-Stack Software | Embedded & OT | Linux / Edge | Data & AI | CEA / AgTech  
 **Format:** two-page English CV  
-**Revision:** 29 December 2026  
-**Build QA:** two-page PDF validation plus rendered page-image artifact.
+**Revision:** 29 December 2026
 
 ## Current files
 
-- Viktors_Simonenko_Senior_Systems_Architect.pdf - current PDF export. The historical filename is retained for link stability; the document does not claim Senior status.
-- Viktors_Simonenko_Senior_Systems_Architect.docx - editable Word document.
-- CV_v2_SOURCE.md - canonical CV text.
-- CV_v2_FACT_CONTROL.md - chronology, portfolio boundaries, evidence pointers and claim controls.
-- build_cv.py - reproducible DOCX builder. Requires python-docx and Noto Sans.
+- \`Viktors_Simonenko_Senior_Systems_Architect.pdf\` - current public PDF export. The historical filename is retained for URL stability; the document does not claim Senior status.
+- \`Viktors_Simonenko_Senior_Systems_Architect.docx\` - editable Word document.
+- \`CV_v2_SOURCE.md\` - canonical CV text and source of truth for the document build.
+- \`CV_v2_FACT_CONTROL.md\` - chronology, portfolio boundaries, evidence pointers and claim controls.
+- \`build_cv.py\` - reproducible DOCX builder. Requires Python and \`python-docx\`.
 
 ## Positioning
 
-The CV is centred on systems architecture and integration across physical processes, hardware, firmware, industrial connectivity, Linux / Edge, software and data. CEA / AgTech is the primary applied R&D domain. Local-first intelligence, engineering knowledge systems and authorized security research are supporting engineering streams.
+The CV describes a cross-layer engineering profile rather than a single-sector specialist. The term **full-stack systems engineering** covers the integration path from physical processes and electronics through embedded firmware, OT, Linux / Edge, networking, application software, data and local AI.
 
-The LinkedIn headline can remain more keyword-oriented, but the CV does not present MLOps, DevOps and SecOps as three separate primary professions. It names the underlying evidenced work: local model/runtime integration and model/data lifecycle validation; Linux operations, reproducible builds and CI; authorized security research and engineering assurance.
+CEA / AgTech is a substantial applied R&D domain within this wider profile. Other work includes full-stack application prototypes, industrial monitoring and event-driven software, local AI runtime and model/data lifecycle tooling, engineering knowledge systems, spatial visualization and authorized security research.
 
-For vacancies titled **Systems Integration Engineer**, adapt the headline to the job title while preserving the same evidence-aligned content.
+The CV does not present DevOps, MLOps and SecOps as three separate primary professions. It describes their evidenced engineering activities within systems integration.
 
-## Publication and evidence rules
+## Evidence and publication rules
 
 - No unsupported Senior / Principal / Chief designation.
 - No production greenhouse, automatic dosing, HIL validation, commissioned PLC / SCADA, yield or operational uptime claim without evidence.
 - Research hypotheses, source reviews and synthetic tests are not presented as live vulnerabilities.
-- Architecture and audit findings must be described as source review / design baseline unless integration or physical verification is evidenced.
-- Repository names and private reconstruction history are not listed as a catalogue in the CV.
-- The two-page CV leads with engineering contributions and implemented work; detailed maturity controls remain in CV_v2_FACT_CONTROL.md.
+- Architecture and audit findings are described as source review / design baseline unless integration or physical verification is evidenced.
+- No internal repository URLs or proprietary implementation details appear in the public CV.
+- NDA-restricted disclosures and identifying details are excluded.
+- The two-page CV leads with engineering contributions and implemented work while retaining concise maturity statements for prototypes and design work.
 
-Review CV_v2_FACT_CONTROL.md before changing chronology, project classifications or status claims.
+Review \`CV_v2_FACT_CONTROL.md\` before changing chronology, project classifications or status claims.

@@ -30,11 +30,11 @@ jobs:
       - name: Install document build dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libreoffice-writer fonts-noto-core poppler-utils
+          sudo apt-get install -y libreoffice-writer fonts-crosextra-carlito poppler-utils
           python -m pip install --upgrade pip
           python -m pip install python-docx
           fc-cache -f
-          fc-match 'Noto Sans'
+          fc-match 'Carlito'
 
       - name: Build editable DOCX
         run: python CV_v2/build_cv.py
@@ -52,18 +52,18 @@ jobs:
           test "$(pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf | awk '/^Pages:/ {print $2}')" = "2"
           pdftotext CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf /tmp/cv-v2.txt
           grep -F 'SYSTEMS ARCHITECT & INTEGRATION ENGINEER' /tmp/cv-v2.txt
-          grep -F 'Cyber-Physical Systems' /tmp/cv-v2.txt
-          grep -F 'CEA / AgTech' /tmp/cv-v2.txt
+          grep -F 'Full-Stack Systems Engineering Across Physical and Digital Domains' /tmp/cv-v2.txt
+          grep -F 'Full-Stack Web & Application Engineering' /tmp/cv-v2.txt
+          grep -F 'Industrial Monitoring, Control & Event-Driven Software' /tmp/cv-v2.txt
+          grep -F 'Linux / Edge & Multi-Node Systems Integration' /tmp/cv-v2.txt
           grep -F '79 test cases' /tmp/cv-v2.txt
-          if grep -Eiq 'NDA[- ]restricted disclosure|confidential (security|vulnerability) disclosure' /tmp/cv-v2.txt; then
-            echo 'Confidential disclosure material found in public CV output'
+          grep -F 'CEA / AgTech' /tmp/cv-v2.txt
+          if grep -Eiq 'NDA[- ]restricted disclosure|confidential security disclosure|bounty reward|report identifier' /tmp/cv-v2.txt; then
+            echo 'Confidential security disclosure material found in public CV output'
             exit 1
           fi
-          grep -F '11 product families' /tmp/cv-v2.txt
-          grep -F 'Engineering Knowledge Hub' /tmp/cv-v2.txt
-          grep -F 'dataset integrity' /tmp/cv-v2.txt
-          if grep -Fi 'SENIOR SYSTEMS ARCHITECT' /tmp/cv-v2.txt; then
-            echo 'Unsupported seniority title found in CV output'
+          if grep -Eiq '4165339|SENIOR SYSTEMS ARCHITECT|Senior Systems Architect' /tmp/cv-v2.txt; then
+            echo 'Restricted identifier or unsupported seniority title found in CV output'
             exit 1
           fi
           pdffonts CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
