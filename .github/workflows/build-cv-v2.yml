@@ -52,7 +52,7 @@ jobs:
           test "$(pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf | awk '/^Pages:/ {print $2}')" = "2"
           pdftotext CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf /tmp/cv-v2.txt
           grep -F 'SYSTEMS ARCHITECT & INTEGRATION ENGINEER' /tmp/cv-v2.txt
-          grep -F 'Systems Engineering & Integration' /tmp/cv-v2.txt
+          grep -F 'Cyber-Physical Systems' /tmp/cv-v2.txt
           grep -F 'CEA / AgTech' /tmp/cv-v2.txt
           grep -F '79 test cases' /tmp/cv-v2.txt
           grep -F 'USD 50' /tmp/cv-v2.txt
