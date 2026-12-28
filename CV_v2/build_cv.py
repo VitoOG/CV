@@ -210,6 +210,7 @@ def build():
     if len(header_lines) < 4:
         raise ValueError("CV source header requires role, descriptor, domains and contact")
     role, strapline, domains, contact = header_lines[:4]
+    portfolio = header_lines[4] if len(header_lines) >= 5 else None
     if role.startswith("**") and role.endswith("**"):
         role = role[2:-2]
     sections = parse_sections(lines)
@@ -262,6 +263,11 @@ def build():
     p = doc.add_paragraph()
     p.paragraph_format.space_after = Pt(6.0)
     add_inline(p, contact, 8.4, MUTED)
+    if portfolio:
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(4.0)
+        p.paragraph_format.line_spacing = 1.0
+        add_inline(p, portfolio, 7.9, MUTED)
     add_rule(p, color=GOLD, size="14", space="3")
 
     add_section(doc, "Professional profile")
