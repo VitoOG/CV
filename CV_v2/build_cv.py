@@ -182,7 +182,7 @@ def build():
     footer = sec.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     footer.paragraph_format.space_before = Pt(0)
-    set_font(footer.add_run("VIKTORS SIMONENKO  /  SYSTEMS ARCHITECT"), 6.7, True, MUTED)
+    set_font(footer.add_run("VIKTORS SIMONENKO  /  SYSTEMS ARCHITECT & INTEGRATION ENGINEER"), 6.7, True, MUTED)
     set_font(footer.add_run("     •     "), 6.7, False, GOLD)
     add_field(footer, "PAGE")
 
@@ -243,7 +243,7 @@ def build():
                 competencies.append(match.groups())
                 continue
         if raw.startswith("### "):
-            if current_heading == "Professional experience & independent R&D":
+            if current_heading in {"Professional practice", "Applied R&D & selected engagements"}:
                 heading = raw[4:]
                 j = i
                 while j < len(lines) and not lines[j].strip():
@@ -302,10 +302,10 @@ def build():
         p.paragraph_format.line_spacing = 1.0
         add_inline(p, raw, 7.95, MUTED)
 
-    doc.core_properties.title = "Viktors Simonenko — Systems Architect & Cyber-Physical Systems Engineer"
-    doc.core_properties.subject = "Systems Engineering & Integration | Embedded & Edge | Industrial IoT | CEA / AgTech"
+    doc.core_properties.title = "Viktors Simonenko - Systems Architect & Integration Engineer"
+    doc.core_properties.subject = "Systems Architecture & Integration | Cyber-Physical Systems | Embedded & Edge | Industrial IoT | CEA / AgTech"
     doc.core_properties.author = "Viktors Simonenko"
-    doc.core_properties.keywords = "Systems Architecture, Systems Integration, CPS, Embedded, Edge, CEA, AgTech"
+    doc.core_properties.keywords = "Systems Architecture, Systems Integration, CPS, Embedded, Edge, Industrial IoT, CEA, AgTech, Local AI, Security Research"
     doc.save(OUTPUT)
     print(f"Created {OUTPUT}")
 
