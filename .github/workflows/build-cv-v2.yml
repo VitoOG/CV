@@ -66,6 +66,20 @@ jobs:
           fi
           pdffonts CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
 
+      - name: Render PDF pages for visual QA
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/cv-v2-qa
+          pdftoppm -png -r 120 CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf /tmp/cv-v2-qa/page
+          test "$(find /tmp/cv-v2-qa -maxdepth 1 -name 'page-*.png' | wc -l)" = "2"
+
+      - name: Upload visual QA pages
+        uses: actions/upload-artifact@v4
+        with:
+          name: cv-v2-visual-qa
+          path: /tmp/cv-v2-qa/page-*.png
+          retention-days: 7
+
       - name: Commit generated CV files
         run: |
           set -euo pipefail
