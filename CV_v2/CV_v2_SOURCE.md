@@ -73,7 +73,7 @@ Implemented Python model and dataset contracts with validators for split integri
 
 Developed four synthetic research labs with 79 test cases covering API authorization, asynchronous task / artifact ownership and transaction-authentication models.
 
-One Kong vulnerability disclosure (report #4165339) was accepted as Low severity and awarded USD 50 in November 2026. Synthetic test cases are research fixtures, not vulnerabilities in live targets.
+Synthetic test cases are research fixtures, not vulnerabilities in live targets.
 
 ## Technical environment
 
