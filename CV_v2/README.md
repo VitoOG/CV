@@ -23,6 +23,12 @@ CEA / AgTech is a substantial applied R&D domain within this wider profile. Othe
 
 The CV does not present DevOps, MLOps and SecOps as three separate primary professions. It describes their evidenced engineering activities within systems integration.
 
+## CV organization
+
+- Professional experience is displayed in reverse chronological order by start date. Current practice and parallel R&D streams remain separate entries where their timelines overlap.
+- The technical environment groups engineering responsibilities, methods and technologies by domain rather than presenting a disconnected tool inventory.
+- The competency groups cover systems architecture and integration, cyber-physical / embedded / OT, full-stack software and industrial applications, Linux / Edge and networking, data and local AI, verification and security, and CEA / spatial engineering.
+
 ## Evidence and publication rules
 
 - No unsupported Senior / Principal / Chief designation.
