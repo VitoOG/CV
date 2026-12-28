@@ -29,13 +29,20 @@ The CV does not present DevOps, MLOps and SecOps as three separate primary profe
 - The technical environment groups engineering responsibilities, methods and technologies by domain rather than presenting a disconnected tool inventory.
 - The competency groups cover systems architecture and integration, cyber-physical / embedded / OT, full-stack software and industrial applications, Linux / Edge and networking, data and local AI, verification and security, and CEA / spatial engineering.
 
+## Public portfolio references
+
+- [Professional Website](https://vitoog.github.io/Landingpage/) — multilingual engineering / R&D website and professional profile.
+- [Architecture & Evidence Framework](https://github.com/VitoOG/sovereign-engineering-platform) — public architecture and evidence framework. The repository is not presented as a deployed product; its public artifacts have explicit maturity labels.
+
+These are user-approved public references. Other private working repositories and confidential implementation details remain excluded from the CV.
+
 ## Evidence and publication rules
 
 - No unsupported Senior / Principal / Chief designation.
 - No production greenhouse, automatic dosing, HIL validation, commissioned PLC / SCADA, yield or operational uptime claim without evidence.
 - Research hypotheses, source reviews and synthetic tests are not presented as live vulnerabilities.
 - Architecture and audit findings are described as source review / design baseline unless integration or physical verification is evidenced.
-- No internal repository URLs or proprietary implementation details appear in the public CV.
+- No private working-repository URLs or proprietary implementation details appear in the public CV; only specifically approved public portfolio references are included.
 - NDA-restricted disclosures and identifying details are excluded.
 - The two-page CV leads with engineering contributions and implemented work while retaining concise maturity statements for prototypes and design work.
 
