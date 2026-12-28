@@ -55,8 +55,10 @@ jobs:
           grep -F 'Cyber-Physical Systems' /tmp/cv-v2.txt
           grep -F 'CEA / AgTech' /tmp/cv-v2.txt
           grep -F '79 test cases' /tmp/cv-v2.txt
-          grep -F 'USD 50' /tmp/cv-v2.txt
-          grep -F 'Kong vulnerability disclosure' /tmp/cv-v2.txt
+          if grep -Eiq 'NDA[- ]restricted disclosure|confidential (security|vulnerability) disclosure' /tmp/cv-v2.txt; then
+            echo 'Confidential disclosure material found in public CV output'
+            exit 1
+          fi
           grep -F '11 product families' /tmp/cv-v2.txt
           grep -F 'Engineering Knowledge Hub' /tmp/cv-v2.txt
           grep -F 'dataset integrity' /tmp/cv-v2.txt
