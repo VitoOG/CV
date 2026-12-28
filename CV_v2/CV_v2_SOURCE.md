@@ -7,6 +7,7 @@ Full-Stack Systems Engineering Across Physical and Digital Domains
 Cyber-Physical Systems | Embedded & OT | Full-Stack Software | Linux / Edge | Data & AI | CEA / AgTech
 
 Saulkrasti, Latvia | Remote / Hybrid / B2B | viksim1221@gmail.com | [LinkedIn](https://www.linkedin.com/in/viktors-simonenko/)
+Public portfolio: [Professional Website](https://vitoog.github.io/Landingpage/) | [Architecture & Evidence Framework](https://github.com/VitoOG/sovereign-engineering-platform)
 
 ## Professional profile
 
