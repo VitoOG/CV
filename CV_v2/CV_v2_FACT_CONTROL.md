@@ -81,3 +81,13 @@ These domains are not separate job titles. They are connected capabilities used 
 - Preserve parallel timelines where R&D streams overlap.
 - Do not use the trademark symbol ® unless registration is verified.
 - The PDF path retains its historical filename for URL stability; the document itself does not claim Senior status.
+
+
+## User-approved public portfolio references
+
+The following two public resources are explicitly approved by the user for inclusion in the public CV:
+
+- **Professional Website:** https://vitoog.github.io/Landingpage/ — a multilingual static engineering / R&D website for the Golden Greens Crop brand, with professional-profile and service-catalogue routes. Do not infer server-side lead capture, a dynamic application backend, or delivery of every catalogue service from the website's presence.
+- **Architecture & Evidence Framework:** https://github.com/VitoOG/sovereign-engineering-platform — a public architecture and evidence framework for cyber-physical systems, sovereign infrastructure, deterministic control, local AI, observability and reliability. Its README explicitly states that it is not itself a deployed product or marketing portfolio; public artifacts are primarily CONCEPT / DESIGN and are not independently reproducible implementations. Linking it does not claim production deployment or verification of the full platform.
+
+This approval applies to these two public links only. It does not authorize publication of private working repositories, client / facility identifiers, NDA-restricted findings, proprietary formulas or private implementation details.
