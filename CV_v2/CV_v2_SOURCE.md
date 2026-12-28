@@ -41,12 +41,12 @@ Participated in procurement and supply coordination, physical equipment installa
 
 Established a Latvia-registered engineering R&D company focused on cyber-physical systems and applied CEA / AgTech. Defines technical direction, requirements and development concepts for sensing, embedded interfaces, edge services and biological-process integration.
 
-### Engineering Mentor | Four-week CPS Digital Twin / Web3 programme
+### Engineering Mentor | CPS Digital Twin / Web3 Programme
 **August 2026**
 
 Supported an engineering intern with architecture framing, requirements definition, technical documentation and initial Digital Twin / Web3 R&D collaboration.
 
-### Independent Security Research | Scope-led research
+### Authorized Security Research | Vulnerability Analysis
 **October 2026 - Present**
 
 Developed four synthetic research labs with 79 test cases for API authorization, asynchronous task / artifact ownership and transaction-authentication models. One Kong disclosure was accepted as Low severity and awarded USD 50 in November 2026. Other research candidates remain separate from confirmed findings.
@@ -86,10 +86,10 @@ Built offline, evidence-led workflows for scope and authorization gates, invaria
 **B & K LV | Since 2013**  
 Industrial exposure in a family-business environment, including lifting / handling equipment, workshop and field workflows, procurement, equipment lifecycle and maintenance. This was not a formal engineering appointment.
 
-**Earlier employment:** Restaurant Orients / Rosinter Restaurants (2016-2017); Inter Cars Latvija, inventory / merchandise (2017-2018); Evolution (August 2018-August 2019); Webhelp (August 2019-August 2020).
+**Earlier employment:** Restaurant Orients / Rosinter Restaurants (2016-2017); Inter Cars Latvija, Inventory / Merchandise Specialist (2017-2018); Evolution (August 2018-August 2019); Webhelp (August 2019-August 2020).
 
 ## Education & languages
 
 **Rīgas Itas Kozakēvičas Poļu vidusskola**, Riga, Latvia (2003-2016).
 
-Russian - native | Latvian - B1 (self-assessed) | English - technical reading and writing, spoken proficiency developing | Polish - basic.
+Russian - native | Latvian - B1 (self-assessed) | English - technical reading and written communication; spoken proficiency developing | Polish - basic.

@@ -17,7 +17,7 @@ Status: working release baseline. This is a claim-control document, not a comple
 |---|---|---|
 | Since 2013 | Industrial exposure in B & K LV family-business environment | Not a formal engineering appointment or 13 years of engineering employment. |
 | 2016-2017 | Restaurant Orients / Rosinter Restaurants | Earlier employment. Do not invent a job title. |
-| 2017-2018 | Inter Cars Latvija | Inventory / merchandise work, as supplied. |
+| 2017-2018 | Inter Cars Latvija | Inventory / Merchandise Specialist; English rendering of the supplied role “Товаровед”. |
 | Aug 2018-Aug 2019 | Evolution | Earlier employment. Do not invent a job title. |
 | Aug 2019-Aug 2020 | Webhelp | Earlier employment. Do not invent a job title. |
 | 2018 onward | CEA / AgTech interest and early research | Practical growing trials began in 2021. No commissioned commercial greenhouse claim. |
@@ -25,7 +25,7 @@ Status: working release baseline. This is a claim-control document, not a comple
 | Apr 2022-May 2023 | Urban-farming facility project participation | NDA-restricted participation in procurement, supply, installation, facility preparation, commissioning activities, operational preparation and maintenance. No project-lead, ownership or measured-outcome claim. |
 | 31 Jul 2026 onward | Founder & Board Member, SIA Golden Greens Crop | Legal-entity registration date, distinct from independent practice beginning in 2020. |
 | 1-31 Aug 2026 | Engineering mentorship, four-week CPS Digital Twin / Web3 programme | Architecture framing, requirements, documentation and initial R&D collaboration. No sole authorship claim. |
-| Oct 2026 onward | Independent security research | Scope-led research. Kong report #4165339 was accepted as Low severity and awarded USD 50 in November 2026. |
+| Oct 2026 onward | Independent security research | Authorized, scope-led vulnerability research. Kong report #4165339 was accepted as Low severity and awarded USD 50 in November 2026. |
 | Dec 2026 | Bitcoin Core responsible disclosure | Four distinct email threads recorded 1-2 December, one of which included a supplementary update. Do not report five independent findings. Maintainer triage is not established in the accessible record. |
 
 A separate formal work activity beginning in October 2026 was mentioned in earlier source material, but employer, exact role and duties were not captured in the inspected sources. It is omitted rather than guessed.
@@ -60,7 +60,7 @@ Supporting work includes the browser-based 3D CEA configurator, shared architect
 
 - Education shown: Rīgas Itas Kozakēvičas Poļu vidusskola, 2003-2016.
 - Do not invent university degrees, professional engineering licenses or certifications.
-- Russian: native. Latvian: B1, self-assessed. English: technical reading and writing, spoken proficiency developing. Polish: basic.
+- Russian: native. Latvian: B1, self-assessed. English: technical reading and written communication; spoken proficiency developing. Polish: basic.
 - Email shown from prior CV records: viksim1221@gmail.com. No phone number added.
 - Two-page English CV. Three general links only in the contact line.
 - Distinguish source-level observation, bounded implementation, synthetic testing, integrated verification, commissioning, operation and measured outcomes.
