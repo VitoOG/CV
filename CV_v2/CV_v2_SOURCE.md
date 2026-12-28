@@ -25,26 +25,26 @@ End-to-end systems engineer working across physical processes, electronics, embe
 
 ## Professional experience & applied R&D
 
-### Independent Systems Architect & Integration Engineer | Independent practice | Apr 2020 - Present
+### Engineering Mentor | Four-week CPS / Digital Twin programme | Aug 2026
 
-- Lead independent, project-based engineering across hardware, firmware, OT, Linux / Edge, networks, application software, data and AI-assisted workflows.
-- Translate ambiguous requirements and inherited source material into system models, interface contracts, bounded implementations, verification plans, engineering records and recovery procedures.
+- Supported an engineering intern with system framing, requirements definition, technical documentation and introductory Digital Twin / Web3 R&D collaboration.
 
 ### Founder & Board Member | SIA Golden Greens Crop, Latvia | 31 Jul 2026 - Present
 
 - Established an engineering R&D company focused on cyber-physical systems and applied CEA / AgTech; define technical direction and develop cross-disciplinary system concepts and engineering work.
 
-### CEA / AgTech Research & Development | Parallel applied R&D stream | 2018 - Present
-
-- Independent research since 2018; practical growing trials since 2021 across hydroponics, environmental measurement, nutrient management, equipment integration and biological / technical process modelling.
-
 ### Commercial Controlled-Environment Facility Engagement | Confidential client engagement | Apr 2022 - May 2023
 
 - Contributed to procurement and supply coordination, physical equipment installation, facility setup, commissioning activities, operational preparation and maintenance. Client and facility details withheld.
 
-### Engineering Mentor | Four-week CPS / Digital Twin programme | Aug 2026
+### Independent Systems Architect & Integration Engineer | Independent practice | Apr 2020 - Present
 
-- Supported an engineering intern with system framing, requirements definition, technical documentation and introductory Digital Twin / Web3 R&D collaboration.
+- Lead independent, project-based engineering across hardware, firmware, OT, Linux / Edge, networks, application software, data and AI-assisted workflows.
+- Translate ambiguous requirements and inherited source material into system models, interface contracts, bounded implementations, verification plans, engineering records and recovery procedures.
+
+### CEA / AgTech Research & Development | Parallel applied R&D stream | 2018 - Present
+
+- Independent research since 2018; practical growing trials since 2021 across hydroponics, environmental measurement, nutrient management, equipment integration and biological / technical process modelling.
 
 ## Earlier background, education & languages
 
@@ -113,9 +113,10 @@ End-to-end systems engineer working across physical processes, electronics, embe
 
 ## Technical environment
 
-- **Languages:** Python, JavaScript, TypeScript, C / C++, Go, Bash, SQL.
-- **Application development:** FastAPI, Flask, NestJS, Node.js, React, HTML / CSS, REST, OpenAPI, WebSocket / Socket.IO, SQLAlchemy, Alembic.
-- **Data & AI:** SQLite, PostgreSQL, JSON / JSON Schema, pandas / NumPy / SciPy; Ollama and llama.cpp local runtime integration; dataset / model provenance and evaluation contracts.
-- **Embedded & OT:** Arduino / ATmega, GPIO / PWM, UART / serial, sensor acquisition, CAN, Modbus, MQTT, OPC UA / open62541.
-- **Systems & delivery:** Arch Linux, Alpine Linux, Android / Termux, x86_64 / ARM64, Raspberry Pi, SSH, Tailscale, Docker Compose, Git, GitHub Actions, Python unittest / pytest.
-- **Visualization & engineering tools:** WebGL, 3D scene generation, FreeCAD, OpenSCAD, KiCad, Trimesh; engineering source review, requirements, calibration and verification documentation.
+- **Systems architecture & integration:** Requirements decomposition, physical / digital system modelling, subsystem boundaries, interface and data contracts, dependency and state-flow mapping, integration baselines, verification planning, traceability and recovery documentation.
+- **Cyber-physical, embedded & OT:** Firmware and source analysis, sensor acquisition, measurement and calibration logic, telemetry, MCU I/O, actuator interfaces, state machines and interlocks; Arduino / ATmega, GPIO / PWM, UART / serial, CAN, Modbus, MQTT, OPC UA / open62541.
+- **Full-stack software & industrial applications:** Browser interfaces, frontend interaction, REST / OpenAPI backends, SQL persistence and migrations, WebSocket telemetry, event-driven components, device abstraction, multi-rate loops, state machines and simulation; Python, JavaScript, TypeScript, C / C++, Go, Bash, SQL, FastAPI, Flask, NestJS, Node.js, React, HTML / CSS, SQLAlchemy and Alembic.
+- **Linux, Edge & network integration:** Runtime configuration, service and resource diagnostics across x86_64 / ARM64 / Android nodes; Arch Linux, Alpine Linux, Android / Termux, Raspberry Pi, SSH, Tailscale and Docker Compose.
+- **Data engineering & local AI integration:** Structured data, JSON / JSON Schema, validation, provenance, dataset integrity, train / validation / test separation, model evaluation and lifecycle contracts; SQLite, PostgreSQL, pandas, NumPy, SciPy, Ollama and llama.cpp.
+- **Verification, security & engineering assurance:** Source-level reviews, reference calculations, automated tests, interface and data validation, threat / trust-boundary analysis, API authorization, resource ownership, asynchronous state and transaction-integrity testing; Python unittest / pytest, Git and GitHub Actions.
+- **CEA, biological systems & spatial engineering:** Hydroponics, environmental measurement, nutrient / water processes, equipment integration and biological / technical process modelling; WebGL, 3D scene generation, FreeCAD, OpenSCAD, KiCad and Trimesh.
