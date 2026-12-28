@@ -1,350 +1,314 @@
+#!/usr/bin/env python3
+"""Build the two-page, evidence-controlled CV from CV_v2_SOURCE.md."""
+from __future__ import annotations
+
+import re
+from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
-from pathlib import Path
 
-OUT = Path(__file__).resolve().parent
-OUT.mkdir(parents=True, exist_ok=True)
-GREEN = '44891A'
-GOLD = 'D8B400'
-INK = '202522'
-MUTED = '5E665F'
-PALE = 'F3F4EF'
-RULE = 'D9DED6'
-WHITE = 'FFFFFF'
+BASE = Path(__file__).resolve().parent
+SOURCE = BASE / "CV_v2_SOURCE.md"
+OUTPUT = BASE / "Viktors_Simonenko_Senior_Systems_Architect.docx"
+GREEN, GOLD, INK, MUTED, PALE, RULE = "44891A", "FFD700", "202522", "59625B", "F3F5F0", "D9DED6"
+FONT = "Noto Sans"
 
 
-def set_cell_shading(cell, fill):
-    tcPr = cell._tc.get_or_add_tcPr()
-    shd = tcPr.find(qn('w:shd'))
-    if shd is None:
-        shd = OxmlElement('w:shd')
-        tcPr.append(shd)
-    shd.set(qn('w:fill'), fill)
-
-
-def set_cell_border(cell, **kwargs):
-    tc = cell._tc
-    tcPr = tc.get_or_add_tcPr()
-    borders = tcPr.first_child_found_in('w:tcBorders')
-    if borders is None:
-        borders = OxmlElement('w:tcBorders')
-        tcPr.append(borders)
-    for edge in ('top', 'left', 'bottom', 'right', 'insideH', 'insideV'):
-        if edge in kwargs:
-            tag = 'w:{}'.format(edge)
-            element = borders.find(qn(tag))
-            if element is None:
-                element = OxmlElement(tag)
-                borders.append(element)
-            for key in ['val', 'sz', 'space', 'color']:
-                if key in kwargs[edge]:
-                    element.set(qn('w:{}'.format(key)), str(kwargs[edge][key]))
-
-
-def set_cell_margins(cell, top=90, start=120, bottom=90, end=120):
-    tc = cell._tc
-    tcPr = cell._tc.get_or_add_tcPr()
-    tcMar = tcPr.first_child_found_in('w:tcMar')
-    if tcMar is None:
-        tcMar = OxmlElement('w:tcMar')
-        tcPr.append(tcMar)
-    for m, v in [('top', top), ('start', start), ('bottom', bottom), ('end', end)]:
-        node = tcMar.find(qn('w:' + m))
-        if node is None:
-            node = OxmlElement('w:' + m)
-            tcMar.append(node)
-        node.set(qn('w:w'), str(v))
-        node.set(qn('w:type'), 'dxa')
-
-
-def add_bottom_border(paragraph, color=RULE, size='6'):
-    p = paragraph._p
-    pPr = p.get_or_add_pPr()
-    pBdr = pPr.find(qn('w:pBdr'))
-    if pBdr is None:
-        pBdr = OxmlElement('w:pBdr')
-        pPr.append(pBdr)
-    bottom = OxmlElement('w:bottom')
-    bottom.set(qn('w:val'), 'single')
-    bottom.set(qn('w:sz'), size)
-    bottom.set(qn('w:space'), '4')
-    bottom.set(qn('w:color'), color)
-    pBdr.append(bottom)
-
-
-def style_run(run, size=9, bold=False, color=INK, font='Noto Serif', italic=False):
-    run.font.name = font
-    run._element.rPr.rFonts.set(qn('w:eastAsia'), font)
+def set_font(run, size=8.0, bold=False, color=INK):
+    run.font.name = FONT
+    rpr = run._element.get_or_add_rPr()
+    rfonts = rpr.rFonts
+    rfonts.set(qn("w:ascii"), FONT)
+    rfonts.set(qn("w:hAnsi"), FONT)
+    rfonts.set(qn("w:eastAsia"), FONT)
     run.font.size = Pt(size)
     run.bold = bold
-    run.italic = italic
     run.font.color.rgb = RGBColor.from_string(color)
     return run
 
 
-def add_text(p, text, size=9, bold=False, color=INK, italic=False):
-    return style_run(p.add_run(text), size, bold, color, italic=italic)
+def add_field(paragraph, code):
+    fld = OxmlElement("w:fldSimple")
+    fld.set(qn("w:instr"), code)
+    paragraph._p.append(fld)
 
 
-def add_link(p, text, url, size=8, color=GREEN):
-    part = p.part
-    r_id = part.relate_to(url, 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink', is_external=True)
-    hyperlink = OxmlElement('w:hyperlink')
-    hyperlink.set(qn('r:id'), r_id)
-    run = OxmlElement('w:r')
-    rPr = OxmlElement('w:rPr')
-    rFonts = OxmlElement('w:rFonts')
-    rFonts.set(qn('w:ascii'), 'Noto Serif')
-    rFonts.set(qn('w:hAnsi'), 'Noto Serif')
-    rPr.append(rFonts)
-    color_el = OxmlElement('w:color')
-    color_el.set(qn('w:val'), color)
-    rPr.append(color_el)
-    underline = OxmlElement('w:u')
-    underline.set(qn('w:val'), 'single')
-    rPr.append(underline)
-    sz = OxmlElement('w:sz')
-    sz.set(qn('w:val'), str(int(size*2)))
-    rPr.append(sz)
-    bold_el = OxmlElement('w:b')
-    rPr.append(bold_el)
-    run.append(rPr)
-    t = OxmlElement('w:t')
-    t.text = text
+def add_hyperlink(paragraph, label, url, size=7.6):
+    rid = paragraph.part.relate_to(
+        url,
+        "http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink",
+        is_external=True,
+    )
+    link = OxmlElement("w:hyperlink")
+    link.set(qn("r:id"), rid)
+    run = OxmlElement("w:r")
+    props = OxmlElement("w:rPr")
+    fonts = OxmlElement("w:rFonts")
+    fonts.set(qn("w:ascii"), FONT)
+    fonts.set(qn("w:hAnsi"), FONT)
+    props.append(fonts)
+    colour = OxmlElement("w:color")
+    colour.set(qn("w:val"), GREEN)
+    props.append(colour)
+    underline = OxmlElement("w:u")
+    underline.set(qn("w:val"), "single")
+    props.append(underline)
+    sz = OxmlElement("w:sz")
+    sz.set(qn("w:val"), str(int(size * 2)))
+    props.append(sz)
+    run.append(props)
+    t = OxmlElement("w:t")
+    t.text = label
     run.append(t)
-    hyperlink.append(run)
-    p._p.append(hyperlink)
-    return hyperlink
+    link.append(run)
+    paragraph._p.append(link)
 
 
-def setup_doc():
+def add_inline(paragraph, text, size=8.0, color=INK):
+    # Supports **bold** and [label](https://url) without a Markdown dependency.
+    pattern = re.compile(r"(\*\*.*?\*\*|\[[^\]]+\]\(https?://[^)]+\))")
+    pos = 0
+    for match in pattern.finditer(text):
+        if match.start() > pos:
+            set_font(paragraph.add_run(text[pos:match.start()]), size, False, color)
+        token = match.group(0)
+        if token.startswith("**"):
+            set_font(paragraph.add_run(token[2:-2]), size, True, color)
+        else:
+            label, url = re.match(r"\[([^\]]+)\]\((https?://[^)]+)\)", token).groups()
+            add_hyperlink(paragraph, label, url, size)
+        pos = match.end()
+    if pos < len(text):
+        set_font(paragraph.add_run(text[pos:]), size, False, color)
+
+
+def add_section_heading(doc, text):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(6.0)
+    p.paragraph_format.space_after = Pt(3.0)
+    p.paragraph_format.keep_with_next = True
+    set_font(p.add_run(text.upper()), 7.6, True, GREEN)
+    ppr = p._p.get_or_add_pPr()
+    borders = OxmlElement("w:pBdr")
+    bottom = OxmlElement("w:bottom")
+    bottom.set(qn("w:val"), "single")
+    bottom.set(qn("w:sz"), "5")
+    bottom.set(qn("w:space"), "2")
+    bottom.set(qn("w:color"), RULE)
+    borders.append(bottom)
+    ppr.append(borders)
+
+
+def add_competency_grid(doc, items):
+    table = doc.add_table(rows=3, cols=2)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    for col in table.columns:
+        col.width = Inches(3.47)
+    for i, (heading, body) in enumerate(items):
+        cell = table.cell(i // 2, i % 2)
+        cell.width = Inches(3.47)
+        cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
+        tcpr = cell._tc.get_or_add_tcPr()
+        shading = OxmlElement("w:shd")
+        shading.set(qn("w:fill"), PALE)
+        tcpr.append(shading)
+        margins = OxmlElement("w:tcMar")
+        for side, value in (("top", 70), ("start", 110), ("bottom", 70), ("end", 110)):
+            node = OxmlElement("w:" + side)
+            node.set(qn("w:w"), str(value))
+            node.set(qn("w:type"), "dxa")
+            margins.append(node)
+        tcpr.append(margins)
+        p = cell.paragraphs[0]
+        p.paragraph_format.space_after = Pt(1.0)
+        set_font(p.add_run(heading), 8.4, True, INK)
+        p2 = cell.add_paragraph()
+        p2.paragraph_format.space_after = Pt(0)
+        p2.paragraph_format.line_spacing = 0.97
+        add_inline(p2, body, 7.9, MUTED)
+
+
+def add_experience(doc, heading, dates, body):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(2.2)
+    p.paragraph_format.space_after = Pt(0.5)
+    p.paragraph_format.keep_with_next = True
+    add_inline(p, heading, 8.55, INK)
+    d = p.add_run("   " + dates)
+    set_font(d, 7.55, True, GREEN)
+    desc = doc.add_paragraph()
+    desc.paragraph_format.space_after = Pt(1.8)
+    desc.paragraph_format.line_spacing = 1.0
+    add_inline(desc, body, 7.95, MUTED)
+
+
+def add_project(doc, heading, body):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(2.8)
+    p.paragraph_format.space_after = Pt(0.4)
+    p.paragraph_format.keep_with_next = True
+    add_inline(p, heading, 8.6, INK)
+    desc = doc.add_paragraph()
+    desc.paragraph_format.space_after = Pt(2.1)
+    desc.paragraph_format.line_spacing = 1.0
+    add_inline(desc, body, 8.05, MUTED)
+
+
+def build():
+    if not SOURCE.is_file():
+        raise FileNotFoundError(f"Missing CV source: {SOURCE}")
+    lines = SOURCE.read_text(encoding="utf-8").splitlines()
     doc = Document()
     sec = doc.sections[0]
-    sec.page_width = Inches(8.27)
-    sec.page_height = Inches(11.69)
-    sec.top_margin = Inches(0.52)
-    sec.bottom_margin = Inches(0.50)
-    sec.left_margin = Inches(0.62)
-    sec.right_margin = Inches(0.62)
-    sec.header_distance = Inches(0.24)
-    sec.footer_distance = Inches(0.25)
-
-    normal = doc.styles['Normal']
-    normal.font.name = 'Noto Serif'
-    normal._element.rPr.rFonts.set(qn('w:eastAsia'), 'Noto Serif')
-    normal.font.size = Pt(8.8)
+    sec.page_width, sec.page_height = Inches(8.27), Inches(11.69)
+    sec.top_margin, sec.bottom_margin = Inches(0.42), Inches(0.42)
+    sec.left_margin, sec.right_margin = Inches(0.58), Inches(0.58)
+    sec.header_distance, sec.footer_distance = Inches(0.2), Inches(0.2)
+    normal = doc.styles["Normal"]
+    normal.font.name = FONT
+    normal._element.rPr.rFonts.set(qn("w:ascii"), FONT)
+    normal._element.rPr.rFonts.set(qn("w:hAnsi"), FONT)
+    normal._element.rPr.rFonts.set(qn("w:eastAsia"), FONT)
+    normal.font.size = Pt(8.15)
     normal.font.color.rgb = RGBColor.from_string(INK)
-    normal.paragraph_format.space_after = Pt(2.4)
-    normal.paragraph_format.line_spacing = 1.04
+    normal.paragraph_format.space_after = Pt(1.6)
+    normal.paragraph_format.line_spacing = 1.0
 
-    footer = sec.footer
-    p = footer.paragraphs[0]
-    p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p.paragraph_format.space_before = Pt(0)
-    add_text(p, 'VIKTORS SIMONENKO  /  SENIOR SYSTEMS ARCHITECT', 7, True, MUTED)
-    add_text(p, '     •     ', 7, False, GOLD)
-    fld = OxmlElement('w:fldSimple')
-    fld.set(qn('w:instr'), 'PAGE')
-    p._p.append(fld)
-    return doc
+    footer = sec.footer.paragraphs[0]
+    footer.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+    footer.paragraph_format.space_before = Pt(0)
+    set_font(footer.add_run("VIKTORS SIMONENKO  /  SYSTEMS ARCHITECT"), 6.7, True, MUTED)
+    set_font(footer.add_run("     •     "), 6.7, False, GOLD)
+    add_field(footer, "PAGE")
 
-
-def section_label(doc, label, top=5, bottom=3):
+    # Header block.
+    i = 0
+    while i < len(lines) and not lines[i].strip():
+        i += 1
+    if i >= len(lines) or not lines[i].startswith("# "):
+        raise ValueError("CV source must start with '# Name'")
     p = doc.add_paragraph()
-    p.paragraph_format.space_before = Pt(top)
-    p.paragraph_format.space_after = Pt(bottom)
-    p.paragraph_format.keep_with_next = True
-    add_text(p, label.upper(), 8, True, GREEN)
-    add_bottom_border(p, RULE, '5')
-    return p
+    p.paragraph_format.space_after = Pt(0)
+    set_font(p.add_run(lines[i][2:].strip()), 24, True, INK)
+    i += 1
+    while i < len(lines) and not lines[i].strip():
+        i += 1
+    if i < len(lines) and lines[i].startswith("**"):
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(1)
+        add_inline(p, lines[i], 10.2, GREEN)
+        i += 1
+    if i < len(lines) and lines[i].strip():
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(1.2)
+        add_inline(p, lines[i], 7.7, MUTED)
+        i += 1
+    if i < len(lines) and lines[i].strip():
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(3.5)
+        add_inline(p, lines[i], 7.3, MUTED)
+        i += 1
+
+    # Parse the canonical Markdown source. The visual break is fixed before the portfolio section.
+    current_heading = None
+    competencies = []
+    while i < len(lines):
+        raw = lines[i].strip()
+        i += 1
+        if not raw:
+            continue
+        if raw == "## Selected engineering work":
+            if competencies:
+                add_competency_grid(doc, competencies)
+                competencies = []
+            doc.add_page_break()
+            current_heading = raw[3:]
+            add_section_heading(doc, current_heading)
+            continue
+        if raw.startswith("## "):
+            if competencies:
+                add_competency_grid(doc, competencies)
+                competencies = []
+            current_heading = raw[3:]
+            add_section_heading(doc, current_heading)
+            continue
+        if current_heading == "Core engineering capabilities" and raw.startswith("- "):
+            match = re.match(r"- \*\*(.*?)\*\*:\s*(.*)", raw)
+            if match:
+                competencies.append(match.groups())
+                continue
+        if raw.startswith("### "):
+            if current_heading == "Professional experience & independent R&D":
+                heading = raw[4:]
+                j = i
+                while j < len(lines) and not lines[j].strip():
+                    j += 1
+                dates = lines[j].strip().strip("**") if j < len(lines) else ""
+                i = min(j + 1, len(lines))
+                body = ""
+                while i < len(lines):
+                    candidate = lines[i].strip()
+                    if not candidate:
+                        i += 1
+                        continue
+                    if candidate.startswith("### ") or candidate.startswith("## "):
+                        break
+                    body = candidate
+                    i += 1
+                    break
+                add_experience(doc, heading, dates, body)
+                continue
+            heading = raw[4:]
+            j = i
+            while j < len(lines) and not lines[j].strip():
+                j += 1
+            body = lines[j].strip() if j < len(lines) else ""
+            if body and not body.startswith("**") and not body.startswith("- ") and not body.startswith("##"):
+                add_project(doc, heading, body)
+                i = j + 1
+            else:
+                p = doc.add_paragraph()
+                p.paragraph_format.space_before = Pt(2)
+                p.paragraph_format.space_after = Pt(0)
+                add_inline(p, heading, 8.1, INK)
+            continue
+        if raw.startswith("- "):
+            p = doc.add_paragraph()
+            p.paragraph_format.left_indent = Inches(0.13)
+            p.paragraph_format.first_line_indent = Inches(-0.1)
+            p.paragraph_format.space_after = Pt(1.2)
+            p.paragraph_format.line_spacing = 0.98
+            set_font(p.add_run("• "), 7.4, True, GREEN)
+            add_inline(p, raw[2:], 7.85, MUTED)
+            continue
+        if raw.startswith("**") and raw.endswith("**"):
+            p = doc.add_paragraph()
+            p.paragraph_format.space_before = Pt(1.8)
+            p.paragraph_format.space_after = Pt(0.8)
+            add_inline(p, raw, 7.9, INK)
+            continue
+        if raw.startswith("[") and "](" in raw:
+            p = doc.add_paragraph()
+            p.paragraph_format.space_after = Pt(1.1)
+            add_inline(p, raw, 7.5, MUTED)
+            continue
+        p = doc.add_paragraph()
+        p.paragraph_format.space_after = Pt(1.3)
+        p.paragraph_format.line_spacing = 1.0
+        add_inline(p, raw, 7.95, MUTED)
+
+    doc.core_properties.title = "Viktors Simonenko — Systems Architect & Cyber-Physical Systems Engineer"
+    doc.core_properties.subject = "Systems Engineering & Integration | Embedded & Edge | Industrial IoT | CEA / AgTech"
+    doc.core_properties.author = "Viktors Simonenko"
+    doc.core_properties.keywords = "Systems Architecture, Systems Integration, CPS, Embedded, Edge, CEA, AgTech"
+    doc.save(OUTPUT)
+    print(f"Created {OUTPUT}")
 
 
-def add_bullet_cell(cell, heading, body):
-    cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
-    set_cell_margins(cell, top=90, start=130, bottom=95, end=130)
-    set_cell_shading(cell, PALE)
-    set_cell_border(cell, top={'val':'single','sz':'10','color':GREEN}, bottom={'val':'nil','sz':'0','color':PALE}, left={'val':'nil','sz':'0','color':PALE}, right={'val':'nil','sz':'0','color':PALE})
-    p = cell.paragraphs[0]
-    p.paragraph_format.space_after = Pt(2)
-    add_text(p, heading, 9.1, True, INK)
-    p2 = cell.add_paragraph()
-    p2.paragraph_format.space_after = Pt(0)
-    p2.paragraph_format.line_spacing = 1.01
-    add_text(p2, body, 8.15, False, MUTED)
-
-
-def add_experience(doc, role, org, dates, desc):
-    t = doc.add_table(rows=1, cols=2)
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    t.autofit = False
-    t.columns[0].width = Inches(5.65)
-    t.columns[1].width = Inches(1.35)
-    c1, c2 = t.rows[0].cells
-    c1.width = Inches(5.65)
-    c2.width = Inches(1.35)
-    for c in (c1,c2):
-        set_cell_margins(c, top=30, start=0, bottom=10, end=0)
-        set_cell_border(c, top={'val':'nil','sz':'0','color':WHITE},bottom={'val':'nil','sz':'0','color':WHITE},left={'val':'nil','sz':'0','color':WHITE},right={'val':'nil','sz':'0','color':WHITE})
-    p=c1.paragraphs[0]; p.paragraph_format.space_after=Pt(0); p.paragraph_format.keep_with_next=True
-    add_text(p, role, 9.2, True, INK)
-    add_text(p, '  /  '+org, 8.8, False, MUTED)
-    p2=c2.paragraphs[0]; p2.alignment=WD_ALIGN_PARAGRAPH.RIGHT; p2.paragraph_format.space_after=Pt(0)
-    add_text(p2, dates, 7.8, True, GREEN)
-    pd=c1.add_paragraph(); pd.paragraph_format.left_indent=Inches(0); pd.paragraph_format.space_after=Pt(2.2); pd.paragraph_format.line_spacing=1.02
-    add_text(pd, desc, 8.2, False, MUTED)
-    return t
-
-
-def project_item(doc, name, category, detail, url=None):
-    t = doc.add_table(rows=1, cols=2)
-    t.alignment = WD_TABLE_ALIGNMENT.CENTER
-    t.autofit=False
-    t.columns[0].width= Inches(1.46)
-    t.columns[1].width= Inches(5.50)
-    a,b=t.rows[0].cells
-    a.width= Inches(1.46); b.width= Inches(5.50)
-    for c in (a,b):
-        set_cell_margins(c, top=55, start=70, bottom=55, end=70)
-        set_cell_border(c, top={'val':'nil','sz':'0','color':WHITE},bottom={'val':'single','sz':'4','color':RULE},left={'val':'nil','sz':'0','color':WHITE},right={'val':'nil','sz':'0','color':WHITE})
-    p=a.paragraphs[0]; p.paragraph_format.space_after=Pt(0)
-    add_text(p, category.upper(), 7.1, True, GREEN)
-    p2=b.paragraphs[0]; p2.paragraph_format.space_after=Pt(0); p2.paragraph_format.keep_with_next=True
-    if url:
-        add_link(p2, name, url, 9, GREEN)
-    else:
-        add_text(p2, name, 9.1, True, INK)
-    p3=b.add_paragraph(); p3.paragraph_format.space_after=Pt(0); p3.paragraph_format.line_spacing=1.02
-    add_text(p3, detail, 8.1, False, MUTED)
-    return t
-
-
-doc = setup_doc()
-
-# PAGE 1 — identity, positioning, core capabilities and experience.
-p = doc.add_paragraph()
-p.paragraph_format.space_before = Pt(1)
-p.paragraph_format.space_after = Pt(1)
-add_text(p, 'INDEPENDENT ENGINEERING  /  LATVIA', 8, True, GREEN)
-
-p = doc.add_paragraph()
-p.paragraph_format.space_before = Pt(0)
-p.paragraph_format.space_after = Pt(0)
-add_text(p, 'Viktors Simonenko', 27, True, INK)
-
-p = doc.add_paragraph()
-p.paragraph_format.space_after = Pt(3)
-add_text(p, 'SENIOR SYSTEMS ARCHITECT', 12.2, True, GREEN)
-add_text(p, '   |   Automation & Systems Integration Engineer', 10, True, INK)
-
-p = doc.add_paragraph()
-p.paragraph_format.space_after = Pt(5)
-add_text(p, 'Systems Architecture  ·  Automation  ·  Integration  ·  DevOps  ·  Linux / Edge', 8.7, True, MUTED)
-
-p = doc.add_paragraph()
-p.paragraph_format.space_after = Pt(6)
-add_text(p, 'ML/DL Systems Integration  ·  SecOps  ·  CPS / CPBS  ·  CEA / AgTech', 8.7, True, MUTED)
-add_bottom_border(p, GREEN, '14')
-
-p = doc.add_paragraph()
-p.paragraph_format.space_before = Pt(5)
-p.paragraph_format.space_after = Pt(2)
-add_text(p, 'Saulkrasti, Latvia   |   Remote / Hybrid / B2B   |   ', 8, False, MUTED)
-add_link(p, 'Portfolio', 'https://vitoog.github.io/Landingpage', 8)
-add_text(p, '   |   ', 8, False, MUTED)
-add_link(p, 'GitHub', 'https://github.com/VitoOG/sovereign-engineering-platform', 8)
-add_text(p, '   |   ', 8, False, MUTED)
-add_link(p, 'LinkedIn', 'https://www.linkedin.com/in/viktors-simonenko', 8)
-
-section_label(doc, 'Professional profile', top=7, bottom=4)
-p = doc.add_paragraph()
-p.paragraph_format.space_after = Pt(3)
-p.paragraph_format.line_spacing = 1.08
-add_text(p, 'Independent systems architect and integration engineer working across hardware, firmware, Linux / Edge, networks, OT/IT, control, data, AI and physical processes. I translate cross-domain requirements into system boundaries, interfaces, state flows, prototypes and verification plans.', 9, False, INK)
-p = doc.add_paragraph()
-p.paragraph_format.space_after = Pt(2)
-p.paragraph_format.line_spacing = 1.08
-add_text(p, 'The engineering approach is reliability-first: deterministic behaviour, explicit authority boundaries, observable operation, reproducible testing, maintainable interfaces and defined recovery paths. R&D spans cyber-physical and cyber-physical biological systems, local-first AI infrastructure, security research and controlled-environment agriculture.', 8.7, False, MUTED)
-
-section_label(doc, 'Architecture and engineering capabilities', top=5, bottom=4)
-capabilities = [
-    ('Systems architecture & integration', 'Requirements decomposition; system and interface boundaries; Hardware–Firmware–Software–OT/IT–Network–Data integration; traceability and lifecycle thinking.'),
-    ('Automation & control', 'Embedded sensing and actuator prototypes; telemetry; state models; calibration and acceptance planning; safety-oriented control boundaries.'),
-    ('DevOps & Linux / Edge', 'Linux environments; local services and edge runtimes; Python / Bash automation; Git workflows; CI checks; reproducible build, deployment and recovery.'),
-    ('ML / DL systems integration', 'Local inference and runtime integration; model-service boundaries; data and engineering-knowledge workflows; AI authority separation.'),
-    ('SecOps & security research', 'Threat modelling; source-level security research; authorization and state-boundary analysis; offline screening tools; synthetic security test environments; evidence-led reporting.'),
-    ('CPS / CPBS / CEA / AgTech', 'Greenhouse and hydroponic systems; sensing and monitoring; pH / EC / TDS reference calculations; nutrient-process interfaces; biological-process integration.'),
-]
-t = doc.add_table(rows=3, cols=2)
-t.alignment = WD_TABLE_ALIGNMENT.CENTER
-t.autofit=False
-t.columns[0].width= Inches(3.47); t.columns[1].width= Inches(3.47)
-for i,(h,b) in enumerate(capabilities):
-    c=t.cell(i//2,i%2)
-    add_bullet_cell(c,h,b)
-for row in t.rows:
-    for c in row.cells: c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.TOP
-
-section_label(doc, 'Professional experience and R&D', top=7, bottom=3)
-add_experience(doc, 'Founder & Board Member', 'SIA Golden Greens Crop · Latvia', '2026–PRESENT', 'Established the company as a vehicle for independent CEA / AgTech research and development, engineering work and future product development.')
-add_experience(doc, 'Independent Systems Architect & Engineering R&D', 'Independent practice', '2020–PRESENT', 'Architecture and integration work across CPS / Edge infrastructure, local-first AI and engineering knowledge systems, automation concepts, security research workflows and technical documentation.')
-add_experience(doc, 'CEA / Hydroponics Research & Development', 'Independent R&D', '2018–PRESENT', 'Long-running practical R&D into controlled-environment growing systems, embedded sensing, environmental monitoring, nutrient-process calculations and the integration of biological and technical systems.')
-
-# PAGE 2 — selected portfolio evidence and technical environment.
-doc.add_page_break()
-p = doc.add_paragraph()
-p.paragraph_format.space_before = Pt(0)
-p.paragraph_format.space_after = Pt(1)
-add_text(p, 'VIKTORS SIMONENKO  /  SELECTED WORK', 8, True, GREEN)
-p = doc.add_paragraph()
-p.paragraph_format.space_after = Pt(5)
-add_text(p, 'Engineering projects & evidence', 22, True, INK)
-add_bottom_border(p, GREEN, '12')
-
-p = doc.add_paragraph()
-p.paragraph_format.space_before=Pt(4)
-p.paragraph_format.space_after=Pt(5)
-add_text(p, 'Selected work demonstrates different maturity levels: implemented web tools, source-level engineering audits, prototypes, research environments and design-stage architecture. Status is stated explicitly.', 8.6, False, MUTED)
-
-section_label(doc, 'Selected engineering work', top=3, bottom=3)
-project_item(doc, 'CEA / CPBS system reconstruction', 'Embedded / CPS', 'Audited a historical CEA firmware and service corpus; mapped sensor, actuator, telemetry and service boundaries; documented implementation risks and produced a source-backed refactoring roadmap.', 'https://github.com/vitoldsvisvaldis-bit/formulas/tree/main/CEA')
-project_item(doc, 'SW_Station — measurement & dosing baseline', 'Controls / QA', 'Developed unit-explicit reference calculations, ionic charge-balance work and a staged T0–T7 verification / acceptance plan for sensing, pump calibration, dose-state logic and fault testing.', 'https://github.com/vitoldsvisvaldis-bit/SW_Station')
-project_item(doc, 'Golden Greens Spatial System', 'WebGL / MVP 0.1', 'Implemented a browser-side 3D CEA product configurator with 11 product families, parametric geometry, preliminary area / lighting / air-volume estimates and JSON, CSV, OBJ and MTL exports. MVP 0.1; preliminary engineering estimates.', 'https://github.com/VitoOG/golden-greens-spatial-system')
-project_item(doc, 'ERICA OS — local-first AI infrastructure', 'AI / Edge R&D', 'Architecture and prototype work on local-first inference, runtime integration and engineering-knowledge workflows, with explicit boundaries between AI analysis and physical control. R&D / staged prototype.')
-project_item(doc, 'Engineering Knowledge Hub', 'Knowledge systems', 'Implemented a public, GitHub-backed engineering workspace with repository exploration, commit-pinned file previews, source provenance, search and backlinks.', 'https://github.com/vitoldsvisvaldis-bit/engineering-knowledge-hub')
-project_item(doc, 'Security research tooling & test labs', 'SecOps / Research', 'Built offline candidate-screening workflows and synthetic labs covering API authorization, task / artifact ownership and transaction-authentication models, with reproducible tests and evidence provenance.')
-project_item(doc, 'Sovereign Engineering Platform (SEP)', 'CPS architecture', 'Published a design-stage reference framework for CPS layer contracts, deterministic control boundaries, AI authority limits, traceability, threat modelling and recovery. Public maturity: design-stage.', 'https://github.com/VitoOG/sovereign-engineering-platform')
-
-section_label(doc, 'Technical environment', top=7, bottom=3)
-t2=doc.add_table(rows=2, cols=2)
-t2.alignment=WD_TABLE_ALIGNMENT.CENTER
-t2.autofit=False
-t2.columns[0].width= Inches(3.47); t2.columns[1].width= Inches(3.47)
-tech = [
- ('Languages & scripting', 'Python · C / C++ (embedded) · Bash · JavaScript · HTML / CSS · Rust (native R&D)'),
- ('Systems & interfaces', 'Linux · Edge runtimes · MCU / serial interfaces · HTTP · JSON / CSV · Git / GitHub · GitHub Actions'),
- ('Engineering methods', 'Requirements decomposition · interface contracts · state / data-flow analysis · telemetry · test planning · reproducible evidence · fault isolation'),
- ('Security methods', 'Threat modelling · authorization analysis · source review · offline screening · synthetic test harnesses · evidence provenance'),
-]
-for i,(h,b) in enumerate(tech):
-    add_bullet_cell(t2.cell(i//2,i%2),h,b)
-
-section_label(doc, 'Education & languages', top=7, bottom=3)
-p=doc.add_paragraph(); p.paragraph_format.space_after=Pt(1)
-add_text(p, 'Rīgas Itas Kozakēvičas Poļu vidusskola', 8.6, True, INK)
-add_text(p, '  ·  2003–2016', 8.3, False, MUTED)
-p=doc.add_paragraph(); p.paragraph_format.space_after=Pt(0)
-add_text(p, 'Russian', 8.2, True, INK); add_text(p, ' — native    ', 8.1, False, MUTED)
-add_text(p, 'Latvian', 8.2, True, INK); add_text(p, ' — B1 (self-assessed)', 8.1, False, MUTED)
-p=doc.add_paragraph(); p.paragraph_format.space_after=Pt(0)
-add_text(p, 'English', 8.2, True, INK); add_text(p, ' — technical reading / writing; speaking in development    ', 8.1, False, MUTED)
-add_text(p, 'Polish', 8.2, True, INK); add_text(p, ' — basic', 8.1, False, MUTED)
-
-doc.core_properties.title = 'Viktors Simonenko — Senior Systems Architect'
-doc.core_properties.subject = 'Systems Architecture, Automation, Systems Integration, DevOps, ML/DL Systems Integration, SecOps, CPS, CPBS, CEA and AgTech'
-doc.core_properties.author = 'Viktors Simonenko'
-doc.core_properties.keywords = 'Senior Systems Architect, CPS, CPBS, DevOps, Edge, Automation, Integration, SecOps, CEA, AgTech'
-doc.save(OUT / 'Viktors_Simonenko_Senior_Systems_Architect.docx')
+if __name__ == "__main__":
+    build()

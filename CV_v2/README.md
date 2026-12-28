@@ -1,26 +1,29 @@
-# CV — Version 2
+# CV v2 | Viktors Simonenko
 
-Created: 2026-12-26
+**Canonical title:** Systems Architect & Cyber-Physical Systems Engineer  
+**Core discipline:** Systems Engineering & Integration  
+**Format:** two-page English CV
 
-This directory contains a standalone two-page CV positioned around **Senior Systems Architecture**, **Automation & Systems Integration**, and the engineering domains CPS / CPBS, DevOps, Linux / Edge, ML/DL systems integration, SecOps, CEA and AgTech.
+## Current files
 
-## Files
-
-- \`Viktors_Simonenko_Senior_Systems_Architect.pdf\` — primary distribution copy; selectable text and embedded fonts.
-- \`Viktors_Simonenko_Senior_Systems_Architect.docx\` — editable Word document.
-- \`CV_v2_SOURCE.md\` — plain-text content source.
-- \`build_cv.py\` — reproducible DOCX generator.
-
-The PDF and DOCX are generated and validated by \`.github/workflows/build-cv-v2.yml\`. The workflow runs only when CV v2 source or build configuration changes; generated output commits do not retrigger it.
+- Viktors_Simonenko_Senior_Systems_Architect.pdf — current PDF export. The historical filename is retained for link stability; the CV title does not claim Senior status.
+- Viktors_Simonenko_Senior_Systems_Architect.docx — editable Word source.
+- CV_v2_SOURCE.md — canonical CV text.
+- CV_v2_FACT_CONTROL.md — chronology, portfolio boundaries and evidence controls.
+- build_cv.py — reproducible DOCX builder. Requires python-docx and Noto Sans.
 
 ## Positioning
 
-**Senior Systems Architect** | **Automation & Systems Integration Engineer**
+The CV is built around cross-layer systems architecture and integration across physical processes, embedded systems, Linux / Edge, software, data and security. CEA / AgTech is the primary applied R&D domain. Local-first AI and engineering knowledge systems are presented as related R&D domains, not unrelated flagship products.
 
-Systems Architecture · Automation · Integration · DevOps · Linux / Edge · ML/DL Systems Integration · SecOps · CPS / CPBS · CEA / AgTech.
+For roles explicitly titled **Systems Integration Engineer**, adapt the headline to the vacancy while preserving the same evidence-aligned content.
 
-Project descriptions distinguish implemented work, MVPs, R&D prototypes, source audits, verification plans and design-stage architecture. They do not claim industrial commissioning, production deployment, model-training specialisation, SOC operations, or live-target security findings where those outcomes are not evidenced.
+## Publication rules
 
-## Preservation
+- No unsupported Senior / Principal / Chief designation.
+- No production greenhouse, HIL validation, commissioned PLC / SCADA, yield or operational uptime claim without evidence.
+- Research hypotheses, source reviews and synthetic tests are not presented as live vulnerabilities.
+- Project entries do not contain a catalogue of internal reconstruction links.
+- Repository names are used only where they materially identify a concrete, inspectable work product.
 
-This is a new version in \`CV_v2/\`. Existing root-level CV/PDF files, \`index.html\`, and workflows remain untouched.
+Review CV_v2_FACT_CONTROL.md before changing chronology, project classifications or status claims.

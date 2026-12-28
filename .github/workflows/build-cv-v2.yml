@@ -6,6 +6,7 @@ on:
     paths:
       - 'CV_v2/build_cv.py'
       - 'CV_v2/CV_v2_SOURCE.md'
+      - 'CV_v2/CV_v2_FACT_CONTROL.md'
       - 'CV_v2/README.md'
       - '.github/workflows/build-cv-v2.yml'
   workflow_dispatch:
@@ -33,7 +34,7 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install python-docx
           fc-cache -f
-          fc-match 'Noto Serif'
+          fc-match 'Noto Sans'
 
       - name: Build editable DOCX
         run: python CV_v2/build_cv.py
@@ -50,11 +51,16 @@ jobs:
           pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
           test "$(pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf | awk '/^Pages:/ {print $2}')" = "2"
           pdftotext CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf /tmp/cv-v2.txt
-          grep -F 'SENIOR SYSTEMS ARCHITECT' /tmp/cv-v2.txt
-          grep -F 'Automation & Systems Integration Engineer' /tmp/cv-v2.txt
-          grep -F 'ML/DL Systems Integration' /tmp/cv-v2.txt
-          grep -F 'SecOps' /tmp/cv-v2.txt
+          grep -F 'SYSTEMS ARCHITECT & CYBER-PHYSICAL SYSTEMS ENGINEER' /tmp/cv-v2.txt
+          grep -F 'Systems Engineering & Integration' /tmp/cv-v2.txt
           grep -F 'CEA / AgTech' /tmp/cv-v2.txt
+          grep -F '79 test cases' /tmp/cv-v2.txt
+          grep -F 'USD 50' /tmp/cv-v2.txt
+          grep -F 'Four Bitcoin Core responsible-disclosure email threads' /tmp/cv-v2.txt
+          if grep -Fi 'SENIOR SYSTEMS ARCHITECT' /tmp/cv-v2.txt; then
+            echo 'Unsupported seniority title found in CV output'
+            exit 1
+          fi
           pdffonts CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
 
       - name: Commit generated CV files
