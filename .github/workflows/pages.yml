@@ -1,9 +1,15 @@
 name: Deploy GitHub Pages
 
-# Publish the validated PDF and editable DOCX artifacts committed by the CV build workflow.
-
+# Publish site changes and deploy generated CV artifacts after a successful build.
 on:
   push:
+    branches:
+      - main
+  workflow_run:
+    workflows:
+      - Build CV v2
+    types:
+      - completed
     branches:
       - main
   workflow_dispatch:
@@ -19,6 +25,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
