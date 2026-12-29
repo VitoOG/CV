@@ -88,16 +88,11 @@
     .hero-copy{max-width:790px;padding-right:clamp(0px,5vw,70px)}
 
     @media(max-width:850px){
-      .work-heading{grid-template-columns:minmax(0,1fr) 170px}
     }
     @media(max-width:580px){
       .hero-copy{padding-right:0}
-      .work-heading{grid-template-columns:1fr;gap:6px}
-      .work-figure{position:absolute;right:0;top:0;width:100px;min-height:100px;opacity:.35;pointer-events:none}
-      .work-figure img{max-height:100px}
     }
     @media(prefers-reduced-motion:reduce){
-      .work-figure img{transition:none!important;transform:none!important}
     }
 
     @media(max-width:850px){
@@ -131,11 +126,9 @@
     .hero-architecture{position:absolute;right:-2%;top:50%;width:min(62vw,820px);aspect-ratio:1;transform:translateY(-50%);z-index:0;pointer-events:none;opacity:.34;mix-blend-mode:multiply}
     .hero-architecture img{display:block;width:100%;height:100%;object-fit:contain;filter:grayscale(1) contrast(1.12)}
     .hero-copy{z-index:1}
-    .work-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,24%);gap:30px;align-items:center;margin-bottom:32px}
+    .work-heading{margin-bottom:32px}
     .work-heading h2{margin-bottom:20px}
     .work-heading .work-intro{margin:0}
-    .work-figure{position:relative;display:grid;place-items:center;min-height:190px}
-    .work-figure img{width:100%;max-width:230px;max-height:210px;object-fit:contain;opacity:.55;filter:grayscale(1);transform:translate3d(var(--work-x,0px),var(--work-y,0px),0);will-change:transform}
     .project-list{position:relative}
     @media(max-width:850px){
       .hero-architecture{right:-7%;width:68vw;opacity:.25}
@@ -145,11 +138,8 @@
       .hero-architecture{right:-20%;top:45%;width:108vw;opacity:.19}
       .hero-copy{padding-right:0}
       .work-heading{grid-template-columns:1fr;gap:6px}
-      .work-figure{position:absolute;right:0;top:0;width:100px;min-height:100px;opacity:.35;pointer-events:none}
-      .work-figure img{max-height:100px}
     }
     @media(prefers-reduced-motion:reduce){
-      .work-figure img{transition:none!important;transform:none!important}
     }
 
   </style>
@@ -213,9 +203,6 @@
             <div>
               <h2>Independent research and development.</h2>
               <p class="work-intro">Three connected lines of inquiry. Different scales, shared attention to systems, interfaces, and continuity.</p>
-            </div>
-            <div class="work-figure" aria-hidden="true">
-              <img data-parallax="work" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/600-cell_t01.svg" alt="" loading="lazy" decoding="async">
             </div>
           </div>
           <div class="project-list">
