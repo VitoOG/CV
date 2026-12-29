@@ -42,35 +42,22 @@ jobs:
       - name: Export and validate selectable-text PDF
         run: |
           set -euo pipefail
-          CANONICAL='Viktors_Simonenko_Systems_Architect_Integration_Engineer'
-          LEGACY='Viktors_Simonenko_Senior_Systems_Architect'
           mkdir -p /tmp/cv-v2-export
           libreoffice -env:UserInstallation=file:///tmp/lo-profile --headless \
             --convert-to pdf --outdir /tmp/cv-v2-export \
-            "CV_v2/$CANONICAL.docx"
-          mv "/tmp/cv-v2-export/$CANONICAL.pdf" CV_v2/
-          cp "CV_v2/$CANONICAL.pdf" "CV_v2/$LEGACY.pdf"
-          test -s "CV_v2/$CANONICAL.docx"
-          test -s "CV_v2/$CANONICAL.pdf"
-          test -s "CV_v2/$LEGACY.docx"
-          test -s "CV_v2/$LEGACY.pdf"
-          pdfinfo "CV_v2/$CANONICAL.pdf"
-          test "$(pdfinfo "CV_v2/$CANONICAL.pdf" | awk '/^Pages:/ {print $2}')" = "2"
-          pdftotext "CV_v2/$CANONICAL.pdf" /tmp/cv-v2.txt
+            CV_v2/Viktors_Simonenko_Senior_Systems_Architect.docx
+          mv /tmp/cv-v2-export/Viktors_Simonenko_Senior_Systems_Architect.pdf CV_v2/
+          test -s CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
+          pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
+          test "$(pdfinfo CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf | awk '/^Pages:/ {print $2}')" = "2"
+          pdftotext CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf /tmp/cv-v2.txt
           grep -F 'SYSTEMS ARCHITECT & INTEGRATION ENGINEER' /tmp/cv-v2.txt
           grep -F 'Full-Stack Systems Engineering Across Physical and Digital Domains' /tmp/cv-v2.txt
-          grep -F 'CPS & Embedded Systems Integration' /tmp/cv-v2.txt
-          grep -F 'Industrial Monitoring & Automation Software' /tmp/cv-v2.txt
-          grep -F 'Full-Stack & Engineering Software' /tmp/cv-v2.txt
-          grep -F 'AI & Edge Systems Integration' /tmp/cv-v2.txt
-          grep -F 'CEA Systems & Spatial Engineering' /tmp/cv-v2.txt
-          grep -F 'Security Research & Technical Assurance' /tmp/cv-v2.txt
-          grep -F '4 synthetic research environments' /tmp/cv-v2.txt
+          grep -F 'Full-Stack Web & Application Engineering' /tmp/cv-v2.txt
+          grep -F 'Industrial Monitoring, Control & Event-Driven Software' /tmp/cv-v2.txt
+          grep -F 'Linux / Edge & Multi-Node Systems Integration' /tmp/cv-v2.txt
           grep -F '79 test cases' /tmp/cv-v2.txt
-          grep -F 'three-node engineering lab' /tmp/cv-v2.txt
-          grep -F 'Evidence standard:' /tmp/cv-v2.txt
-          grep -F 'Systems architecture' /tmp/cv-v2.txt
-          grep -F 'Docker Compose' /tmp/cv-v2.txt
+          grep -F 'CEA / AgTech' /tmp/cv-v2.txt
           if grep -Eiq 'NDA[- ]restricted disclosure|confidential security disclosure|bounty reward|report identifier' /tmp/cv-v2.txt; then
             echo 'Confidential security disclosure material found in public CV output'
             exit 1
@@ -79,11 +66,7 @@ jobs:
             echo 'Restricted identifier or unsupported seniority title found in CV output'
             exit 1
           fi
-          if grep -Eiq '\bauthorization\b|\bauthorized\b|\bmodeling\b|\bvisualization\b' /tmp/cv-v2.txt; then
-            echo 'American English spelling remains in the British English CV'
-            exit 1
-          fi
-          pdffonts "CV_v2/$CANONICAL.pdf"
+          pdffonts CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
 
       - name: Render PDF pages for visual QA
         run: |
@@ -104,9 +87,9 @@ jobs:
           set -euo pipefail
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add CV_v2/Viktors_Simonenko_Systems_Architect_Integration_Engineer.docx CV_v2/Viktors_Simonenko_Systems_Architect_Integration_Engineer.pdf CV_v2/Viktors_Simonenko_Senior_Systems_Architect.docx CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
+          git add CV_v2/Viktors_Simonenko_Senior_Systems_Architect.docx CV_v2/Viktors_Simonenko_Senior_Systems_Architect.pdf
           if git diff --cached --quiet; then
-            echo 'CV v2 canonical and compatibility outputs are already up to date'
+            echo 'CV v2 outputs are already up to date'
           else
             git commit -m 'Build CV v2 PDF and editable source'
             git push origin main

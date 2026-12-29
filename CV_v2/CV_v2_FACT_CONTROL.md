@@ -1,4 +1,4 @@
-# CV v2.3 - Fact and consistency control
+# CV v2.2 - Fact and consistency control
 
 Prepared: 29 December 2026  
 Status: Current claim-control baseline for the public two-page CV. This document distinguishes professional positioning from evidence maturity. It is not a credential, certification or independent biography verification.
@@ -32,16 +32,18 @@ A separate formal work activity mentioned in earlier source material lacked a su
 
 ## Portfolio framing
 
-The CV presents one cross-layer engineering identity. The eight capability areas on page 1 remain distinct, while selected work on page 2 is grouped into six connected domains:
+The CV presents one cross-layer engineering identity with supporting domains:
 
-1. CPS & Embedded Systems Integration.
-2. Industrial Monitoring & Automation Software.
-3. Full-Stack & Engineering Software, including engineering knowledge systems.
-4. AI & Edge Systems Integration, including local model/data lifecycle work and the three-node engineering lab.
-5. CEA Systems & Spatial Engineering.
-6. Security Research & Technical Assurance.
+1. Systems architecture and integration.
+2. Full-stack software and application engineering.
+3. Cyber-physical, embedded and OT integration.
+4. Industrial monitoring, automation and event-driven software.
+5. Linux, Edge and multi-node infrastructure.
+6. Data, AI runtime integration and model lifecycle governance.
+7. Security research and engineering assurance.
+8. CEA / AgTech / cyber-physical biological systems.
 
-These groupings are not separate job titles. They connect applied R&D, bounded software implementations, source audits, synthetic testing and engineering infrastructure without implying equal maturity across domains.
+These domains are not separate job titles. They are connected capabilities used across applied R&D, software prototypes, source audits and engineering infrastructure.
 
 ## Evidence and maturity boundaries
 
@@ -58,11 +60,10 @@ These groupings are not separate job titles. They connect applied R&D, bounded s
 
 ## Technical environment presentation
 
-- The technical environment is a compact Domain / Core technologies / Verification-context matrix. Technology lists describe tools present in inspected source or engineering environments; they do not imply equal depth in every tool.
-- Arduino / ATmega, GPIO / PWM, UART, CAN, Modbus, MQTT and OPC UA / open62541 are embedded / OT integration context, not evidence of commissioning a PLC installation.
-- Docker Compose is development / integration tooling where configuration exists, not evidence of a production container platform.
+- Language and tooling lists describe technologies present in the inspected source and engineering environment; they do not imply equal depth in every tool.
+- Arduino / ATmega, GPIO / PWM, UART, CAN, Modbus, MQTT and OPC UA / open62541 are presented as embedded / OT integration context, not as evidence of commissioning a PLC installation.
+- Docker Compose is listed as a development / integration tool where configuration exists, not as evidence of a production container platform.
 - Ollama and llama.cpp refer to local runtime integration and experiments, not model training or accelerator-performance claims.
-- The three-node environment is an engineering lab with verified SSH administration over Tailscale, not a high-availability cluster or production distributed-computing platform.
 
 ## Confidentiality and publication rules
 
@@ -74,16 +75,12 @@ These groupings are not separate job titles. They connect applied R&D, bounded s
 ## Presentation rules
 
 - Two-page English CV.
-- British English spelling throughout the public CV.
-- Separate ongoing practice and parallel R&D streams from time-bounded professional engagements; preserve explicit dates within each group.
-- Use one shared evidence standard and concise per-domain Status labels rather than repeating long maturity disclaimers.
-- Retain eight capability areas on page 1 and six grouped work domains on page 2.
 - Three general contact fields only: location / engagement mode, email and LinkedIn.
 - No project-name catalogue or direct links to private working repositories.
 - Distinguish source-level observation, bounded implementation, synthetic testing, integrated verification, commissioning, operation and measured outcomes.
 - Preserve parallel timelines where R&D streams overlap.
 - Do not use the trademark symbol ® unless registration is verified.
-- The canonical output filename is `Viktors_Simonenko_Systems_Architect_Integration_Engineer.pdf`. The historical `Viktors_Simonenko_Senior_Systems_Architect.pdf` path remains as a compatibility copy for existing links. The document itself does not claim Senior status.
+- The PDF path retains its historical filename for URL stability; the document itself does not claim Senior status.
 
 
 ## User-approved public portfolio references
