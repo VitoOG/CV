@@ -3,16 +3,19 @@
 from __future__ import annotations
 
 import re
+import shutil
 from pathlib import Path
 from docx import Document
 from docx.shared import Inches, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 
 BASE = Path(__file__).resolve().parent
 SOURCE = BASE / "CV_v2_SOURCE.md"
-OUTPUT = BASE / "Viktors_Simonenko_Senior_Systems_Architect.docx"
+OUTPUT = BASE / "Viktors_Simonenko_Systems_Architect_Integration_Engineer.docx"
+LEGACY_OUTPUT = BASE / "Viktors_Simonenko_Senior_Systems_Architect.docx"
 GREEN, GOLD, DARK, MID, MUTED, LIGHT = "2D684B", "B38B35", "17231D", "46534B", "647168", "D7E3DA"
 FONT = "Carlito"
 
@@ -142,28 +145,150 @@ def add_role(doc, heading, bullets):
         pb._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
 
 
-def add_case(doc, title, bullets, maturity):
+def add_group_label(doc, title):
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(4.0)
-    p.paragraph_format.space_after = Pt(0.5)
+    p.paragraph_format.space_after = Pt(0.8)
     p.paragraph_format.keep_with_next = True
-    set_font(p.add_run(title), 9.35, bold=True, color=DARK)
+    set_font(p.add_run(title.upper()), 7.7, bold=True, color=GREEN)
+
+
+def render_experience(doc, lines):
+    groups = []
+    current_role = None
+    role_body = []
+
+    def flush_role():
+        nonlocal current_role, role_body
+        if current_role is not None:
+            if not groups:
+                raise ValueError("Experience role appears before its group label")
+            groups[-1][1].append((current_role, role_body))
+        current_role = None
+        role_body = []
+
+    for raw in lines:
+        line = raw.strip()
+        if not line:
+            continue
+        if line.startswith("### "):
+            flush_role()
+            groups.append([line[4:].strip(), []])
+        elif line.startswith("#### "):
+            flush_role()
+            current_role = line[5:].strip()
+        elif line.startswith("- ") and current_role is not None:
+            role_body.append(line[2:])
+        else:
+            raise ValueError(f"Unexpected experience source line: {line}")
+
+    flush_role()
+    if not groups or any(not group[1] for group in groups):
+        raise ValueError("Experience source must contain non-empty labelled groups")
+
+    for group_title, roles in groups:
+        add_group_label(doc, group_title)
+        for heading, bullets in roles:
+            add_role(doc, heading, bullets)
+
+
+def add_evidence_standard(doc, line):
+    standard = line.removeprefix("*Evidence standard:").removesuffix("*").strip()
+    p = doc.add_paragraph()
+    p.paragraph_format.space_after = Pt(2.0)
+    p.paragraph_format.line_spacing = 1.0
+    set_font(p.add_run("Evidence standard: "), 7.5, bold=True, color=GREEN)
+    set_font(p.add_run(standard), 7.5, color=MUTED)
+    p._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
+
+
+def add_case(doc, title, bullets, status):
+    p = doc.add_paragraph()
+    p.paragraph_format.space_before = Pt(3.2)
+    p.paragraph_format.space_after = Pt(0.3)
+    p.paragraph_format.keep_with_next = True
+    set_font(p.add_run(title), 9.0, bold=True, color=DARK)
     for bullet in bullets:
         pb = doc.add_paragraph()
         pb.paragraph_format.left_indent = Inches(0.16)
         pb.paragraph_format.first_line_indent = Inches(-0.12)
-        pb.paragraph_format.space_after = Pt(1.0)
-        pb.paragraph_format.line_spacing = 1.0
-        set_font(pb.add_run("• "), 8.2, bold=True, color=GOLD)
-        set_font(pb.add_run(bullet), 8.25, color=MID)
+        pb.paragraph_format.space_after = Pt(0.7)
+        pb.paragraph_format.line_spacing = 0.98
+        set_font(pb.add_run("• "), 8.0, bold=True, color=GOLD)
+        set_font(pb.add_run(bullet), 8.05, color=MID)
         pb._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
     pn = doc.add_paragraph()
     pn.paragraph_format.left_indent = Inches(0.16)
-    pn.paragraph_format.space_after = Pt(1.0)
-    pn.paragraph_format.line_spacing = 1.0
-    set_font(pn.add_run("Maturity: "), 7.8, bold=True, color=MUTED)
-    set_font(pn.add_run(maturity), 7.8, italic=True, color=MUTED)
+    pn.paragraph_format.space_after = Pt(0.5)
+    pn.paragraph_format.line_spacing = 0.96
+    set_font(pn.add_run("Status: "), 7.45, bold=True, color=GREEN)
+    set_font(pn.add_run(status), 7.45, italic=True, color=MUTED)
     pn._p.get_or_add_pPr().append(OxmlElement("w:keepLines"))
+
+
+def add_tech_matrix(doc, lines):
+    matrix = []
+    for raw in lines:
+        line = raw.strip()
+        if not line.startswith("|"):
+            continue
+        cells = [cell.strip() for cell in line.strip("|").split("|")]
+        if cells and all(re.fullmatch(r":?-{3,}:?", cell) for cell in cells):
+            continue
+        if len(cells) != 3:
+            raise ValueError(f"Technical matrix row must have three columns: {line}")
+        matrix.append(cells)
+
+    if len(matrix) < 2:
+        raise ValueError("Technical environment must contain a header and at least one row")
+
+    table = doc.add_table(rows=0, cols=3)
+    table.alignment = WD_TABLE_ALIGNMENT.CENTER
+    table.autofit = False
+    widths = [Inches(1.28), Inches(2.76), Inches(2.99)]
+    tbl_pr = table._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for edge in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        element = OxmlElement(f"w:{edge}")
+        element.set(qn("w:val"), "single")
+        element.set(qn("w:sz"), "4")
+        element.set(qn("w:color"), LIGHT)
+        borders.append(element)
+    tbl_pr.append(borders)
+
+    for row_index, values in enumerate(matrix):
+        row = table.add_row()
+        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        if row_index == 0:
+            repeat = OxmlElement("w:tblHeader")
+            repeat.set(qn("w:val"), "true")
+            row._tr.get_or_add_trPr().append(repeat)
+        for column, (cell, value) in enumerate(zip(row.cells, values)):
+            cell.width = widths[column]
+            cell.vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
+            tc_pr = cell._tc.get_or_add_tcPr()
+            shade = OxmlElement("w:shd")
+            shade.set(qn("w:fill"), "EAF1EC" if row_index == 0 else ("F5F8F5" if column == 0 else "FFFFFF"))
+            tc_pr.append(shade)
+            margins = OxmlElement("w:tcMar")
+            for side in ("top", "start", "bottom", "end"):
+                margin = OxmlElement(f"w:{side}")
+                margin.set(qn("w:w"), "50")
+                margin.set(qn("w:type"), "dxa")
+                margins.append(margin)
+            tc_pr.append(margins)
+            paragraph = cell.paragraphs[0]
+            paragraph.paragraph_format.space_after = Pt(0)
+            paragraph.paragraph_format.line_spacing = 0.96
+            paragraph.paragraph_format.keep_together = True
+            is_header = row_index == 0
+            is_domain = column == 0 and not is_header
+            set_font(
+                paragraph.add_run(value),
+                7.1 if not is_header else 7.2,
+                bold=is_header or is_domain,
+                color=GREEN if is_header or is_domain else MID,
+            )
 
 
 def parse_sections(lines):
@@ -283,8 +408,7 @@ def build():
         add_capability(doc, line)
 
     add_section(doc, "Professional experience & applied R&D")
-    for heading, body in groups_by_heading(sections["Professional experience & applied R&D"]):
-        add_role(doc, heading, [x[2:] for x in body if x.startswith("- ")])
+    render_experience(doc, sections["Professional experience & applied R&D"])
 
     add_section(doc, "Earlier background, education & languages")
     for line in nonempty(sections["Earlier background, education & languages"]):
@@ -299,28 +423,30 @@ def build():
     p.paragraph_format.space_after = Pt(0)
     set_font(p.add_run(name.upper()), 15, bold=True, color=DARK)
     add_section(doc, "Selected engineering work")
+    evidence_lines = [x.strip() for x in nonempty(sections["Selected engineering work"]) if x.strip().startswith("*Evidence standard:")]
+    if len(evidence_lines) != 1:
+        raise ValueError("Selected engineering work must contain one shared evidence standard")
+    add_evidence_standard(doc, evidence_lines[0])
+
     for heading, body in groups_by_heading(sections["Selected engineering work"]):
         bullets = [x[2:] for x in body if x.startswith("- ")]
-        maturity_lines = [x for x in body if x.startswith("*Maturity:")]
-        if len(maturity_lines) != 1:
-            raise ValueError(f"Expected one maturity statement in case: {heading}")
-        maturity = maturity_lines[0].removeprefix("*Maturity:").removesuffix("*").strip()
-        add_case(doc, heading, bullets, maturity)
+        status_lines = [x for x in body if x.startswith("*Status:")]
+        if len(status_lines) != 1:
+            raise ValueError(f"Expected one Status statement in case: {heading}")
+        status = status_lines[0].removeprefix("*Status:").removesuffix("*").strip()
+        add_case(doc, heading, bullets, status)
 
     add_section(doc, "Technical environment")
-    for line in nonempty(sections["Technical environment"]):
-        if line.startswith("- "):
-            p = doc.add_paragraph()
-            p.paragraph_format.space_after = Pt(1.3)
-            p.paragraph_format.line_spacing = 1.0
-            add_inline(p, line[2:], 8.1, MID)
+    add_tech_matrix(doc, sections["Technical environment"])
 
     doc.core_properties.title = "Viktors Simonenko - Systems Architect & Integration Engineer"
     doc.core_properties.subject = "Full-stack systems engineering | Cyber-Physical Systems | Embedded & OT | Software & Data | Linux / Edge | CEA / AgTech"
     doc.core_properties.author = "Viktors Simonenko"
     doc.core_properties.keywords = "Systems Architecture, Systems Integration, Full-Stack Engineering, CPS, Embedded, OT, Linux, Edge, Software, Data, AI, CEA, AgTech"
     doc.save(OUTPUT)
-    print(f"Created {OUTPUT}")
+    shutil.copy2(OUTPUT, LEGACY_OUTPUT)
+    print(f"Created canonical DOCX: {OUTPUT}")
+    print(f"Updated compatibility DOCX: {LEGACY_OUTPUT}")
 
 
 if __name__ == "__main__":
